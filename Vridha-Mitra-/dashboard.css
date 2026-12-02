@@ -1,0 +1,1661 @@
+/* =====================================================
+                GOOGLE FONT
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* =====================================================
+                ROOT VARIABLES
+===================================================== */
+
+:root{
+
+    --primary:#ff7a00;
+    --secondary:#ffb703;
+    --dark:#1f2937;
+    --light:#ffffff;
+    --background:#f5f7fb;
+    --sidebar:#202124;
+    --text:#555;
+    --success:#198754;
+    --danger:#dc3545;
+    --shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+/* =====================================================
+                RESET
+===================================================== */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:var(--background);
+
+    color:#333;
+
+    overflow-x:hidden;
+
+}
+
+/* =====================================================
+                SIDEBAR
+===================================================== */
+
+.sidebar{
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    width:270px;
+
+    height:100vh;
+
+    background:var(--sidebar);
+
+    color:white;
+
+    overflow-y:auto;
+
+    transition:.3s;
+
+    z-index:1000;
+
+}
+
+.logo{
+
+    padding:28px;
+
+    text-align:center;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:white;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.logo i{
+
+    color:var(--secondary);
+
+    margin-right:10px;
+
+}
+
+/* =====================================================
+                MENU
+===================================================== */
+
+.menu{
+
+    list-style:none;
+
+    padding:25px 0;
+
+}
+
+.menu li{
+
+    margin:8px 15px;
+
+}
+
+.menu li a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:15px 20px;
+
+    border-radius:12px;
+
+    transition:.3s;
+
+    font-weight:500;
+
+}
+
+.menu li a i{
+
+    width:24px;
+
+    text-align:center;
+
+    font-size:18px;
+
+}
+
+.menu li:hover a{
+
+    background:rgba(255,255,255,.12);
+
+}
+
+.menu li.active a{
+
+    background:linear-gradient(
+
+        135deg,
+
+        #ff7a00,
+
+        #ffb703
+
+    );
+
+    color:white;
+
+}
+
+/* =====================================================
+                MAIN CONTENT
+===================================================== */
+
+.main-content{
+
+    margin-left:270px;
+
+    min-height:100vh;
+
+    transition:.3s;
+
+}
+
+/* =====================================================
+                TOP NAVBAR
+===================================================== */
+
+.top-navbar{
+
+    background:white;
+
+    height:75px;
+
+    padding:0 30px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:900;
+
+}
+
+.menu-btn{
+
+    background:none;
+
+    border:none;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    color:#333;
+
+}
+
+.navbar-title{
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+.navbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+#liveClock{
+
+    font-weight:600;
+
+    color:#666;
+
+}
+
+.user-avatar{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:3px solid var(--primary);
+
+}
+
+/* =====================================================
+                WELCOME CARD
+===================================================== */
+
+.welcome-section{
+
+    padding:30px;
+
+}
+
+.welcome-card{
+
+    background:linear-gradient(
+
+        135deg,
+
+        #ff7a00,
+
+        #ffb703
+
+    );
+
+    color:white;
+
+    border-radius:25px;
+
+    padding:40px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:var(--shadow);
+
+}
+
+.welcome-card h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.welcome-card p{
+
+    max-width:650px;
+
+    line-height:1.8;
+
+}
+
+.welcome-image{
+
+    width:220px;
+
+    animation:floatImage 4s ease-in-out infinite;
+
+}
+
+/* =====================================================
+                OVERVIEW SECTION
+===================================================== */
+
+.dashboard-overview{
+
+    padding:0 30px 20px;
+
+}
+
+.overview-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:var(--shadow);
+
+    transition:.3s;
+
+    height:100%;
+
+}
+
+.overview-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.overview-card i{
+
+    font-size:42px;
+
+    color:var(--primary);
+
+    margin-bottom:18px;
+
+}
+
+.overview-card h3{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#222;
+
+    margin-bottom:8px;
+
+}
+
+.overview-card p{
+
+    color:#666;
+
+    margin-bottom:0;
+
+}
+/* =====================================================
+                DASHBOARD CARDS
+===================================================== */
+
+.dashboard-card{
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+
+    transition:.3s;
+
+    height:100%;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+
+}
+
+/* =====================================================
+                CARD HEADER
+===================================================== */
+
+.card-header-custom{
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:white;
+
+    padding:18px 25px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+.card-header-custom h4{
+
+    margin:0;
+
+    font-size:20px;
+
+    font-weight:600;
+
+}
+
+.card-header-custom i{
+
+    margin-right:10px;
+
+}
+
+/* =====================================================
+                CARD BODY
+===================================================== */
+
+.dashboard-card .card-body{
+
+    padding:25px;
+
+}
+
+/* =====================================================
+                JOURNEY SECTION
+===================================================== */
+
+.journey-section{
+
+    padding:10px 30px 20px;
+
+}
+
+.progress-lg{
+
+    height:18px;
+
+    border-radius:30px;
+
+    background:#ececec;
+
+}
+
+.progress-bar{
+
+    font-weight:600;
+
+    border-radius:30px;
+
+    transition:width 1s ease;
+
+}
+
+/* =====================================================
+                GPS CARD
+===================================================== */
+
+.gps-card{
+
+    text-align:center;
+
+}
+
+.gps-icon{
+
+    font-size:70px;
+
+    color:var(--primary);
+
+    margin:20px 0;
+
+    animation:pulseGPS 2s infinite;
+
+}
+
+#gpsSignal{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:var(--success);
+
+    margin-bottom:20px;
+
+}
+
+.gps-card p{
+
+    margin-bottom:8px;
+
+    color:var(--text);
+
+}
+
+.gps-card span{
+
+    font-weight:600;
+
+}
+
+/* =====================================================
+                MAP PLACEHOLDER
+===================================================== */
+
+#mapPlaceholder{
+
+    height:350px;
+
+    border:3px dashed var(--primary);
+
+    border-radius:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#fff8f2;
+
+    color:#777;
+
+    text-align:center;
+
+}
+
+#mapPlaceholder i{
+
+    color:var(--primary);
+
+    margin-bottom:20px;
+
+}
+
+#mapPlaceholder h5{
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+/* =====================================================
+                NFC CARD
+===================================================== */
+
+#scanNow{
+
+    border-radius:12px;
+
+    padding:10px 25px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+#scanNow:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* =====================================================
+                JOURNEY STATISTICS
+===================================================== */
+
+.overview-card h5{
+
+    font-weight:700;
+
+    color:#222;
+
+}
+
+.overview-card small{
+
+    color:#888;
+
+}
+
+/* =====================================================
+                BADGES
+===================================================== */
+
+.badge{
+
+    padding:8px 15px;
+
+    font-size:13px;
+
+    border-radius:30px;
+
+}
+
+/* =====================================================
+                TABLE STYLING
+===================================================== */
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table th{
+
+    color:#444;
+
+    width:45%;
+
+    font-weight:600;
+
+}
+
+.table td{
+
+    color:#666;
+
+}
+
+/* =====================================================
+                BUTTONS
+===================================================== */
+
+.btn{
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* =====================================================
+                CARD ENTRY ANIMATION
+===================================================== */
+
+.dashboard-card{
+
+    animation:fadeUp .7s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =====================================================
+                GPS PULSE ANIMATION
+===================================================== */
+
+@keyframes pulseGPS{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* =====================================================
+                FLOATING IMAGE
+===================================================== */
+
+@keyframes floatImage{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+/* =====================================================
+                EMERGENCY SECTION
+===================================================== */
+
+.emergency-section{
+
+    padding:10px 30px 20px;
+
+}
+
+/* =====================================================
+                SOS BUTTON
+===================================================== */
+
+.emergency-card{
+
+    border:3px solid rgba(220,53,69,.15);
+
+}
+
+.sos-button{
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    border:none;
+
+    background:linear-gradient(
+        135deg,
+        #dc3545,
+        #ff6b6b
+    );
+
+    color:#fff;
+
+    font-size:42px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:0 15px 35px rgba(220,53,69,.35);
+
+    animation:sosPulse 2s infinite;
+
+}
+
+.sos-button i{
+
+    display:block;
+
+    font-size:55px;
+
+    margin-bottom:10px;
+
+}
+
+.sos-button:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 20px 45px rgba(220,53,69,.45);
+
+}
+
+@keyframes sosPulse{
+
+    0%{
+
+        box-shadow:0 0 0 0 rgba(220,53,69,.45);
+
+    }
+
+    70%{
+
+        box-shadow:0 0 0 25px rgba(220,53,69,0);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 0 0 rgba(220,53,69,0);
+
+    }
+
+}
+
+/* =====================================================
+                MEDICAL TABLE
+===================================================== */
+
+.table-borderless tr{
+
+    border-bottom:1px solid #f2f2f2;
+
+}
+
+.table-borderless tr:last-child{
+
+    border-bottom:none;
+
+}
+
+.table-borderless td{
+
+    text-align:right;
+
+    font-weight:500;
+
+}
+
+/* =====================================================
+                FAMILY TRACKING
+===================================================== */
+
+#familyUpdate{
+
+    color:var(--success);
+
+    font-weight:700;
+
+    margin:15px 0;
+
+}
+
+/* =====================================================
+                WEATHER CARD
+===================================================== */
+
+#temperature{
+
+    font-size:48px;
+
+    font-weight:700;
+
+    color:var(--primary);
+
+}
+
+#humidity,
+#wind{
+
+    font-weight:600;
+
+}
+
+.fa-cloud-sun,
+.fa-sun{
+
+    animation:rotateSun 12s linear infinite;
+
+}
+
+@keyframes rotateSun{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/* =====================================================
+                ASSISTANCE CARD
+===================================================== */
+
+.dashboard-card .d-flex{
+
+    align-items:center;
+
+}
+
+.dashboard-card .d-flex span:first-child{
+
+    font-weight:500;
+
+}
+
+.dashboard-card .badge{
+
+    min-width:110px;
+
+    text-align:center;
+
+}
+
+/* =====================================================
+                NOTIFICATION LIST
+===================================================== */
+
+.notification-list{
+
+    list-style:none;
+
+    padding:0;
+
+    margin:0;
+
+}
+
+.notification-list li{
+
+    padding:18px 0;
+
+    border-bottom:1px solid #ececec;
+
+    color:#444;
+
+}
+
+.notification-list li:last-child{
+
+    border-bottom:none;
+
+}
+
+.notification-list i{
+
+    margin-right:10px;
+
+    font-size:18px;
+
+}
+
+/* =====================================================
+                QUICK ACTION BUTTONS
+===================================================== */
+
+.quick-btn{
+
+    height:100px;
+
+    border-radius:16px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.quick-btn i{
+
+    font-size:28px;
+
+    margin-bottom:8px;
+
+}
+
+.quick-btn:hover{
+
+    transform:translateY(-6px);
+
+}
+
+/* =====================================================
+                TIMELINE
+===================================================== */
+
+.timeline{
+
+    position:relative;
+
+    margin-left:20px;
+
+}
+
+.timeline::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:10px;
+
+    top:0;
+
+    width:3px;
+
+    height:100%;
+
+    background:var(--primary);
+
+}
+
+.timeline-item{
+
+    position:relative;
+
+    margin-bottom:30px;
+
+    padding-left:35px;
+
+}
+
+.timeline-item::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:2px;
+
+    top:5px;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+}
+
+.timeline-item h6{
+
+    font-weight:700;
+
+    margin-bottom:6px;
+
+}
+
+.timeline-item p{
+
+    color:#666;
+
+    margin-bottom:0;
+
+}
+
+/* =====================================================
+                CONTACT CARDS
+===================================================== */
+
+.contact-card{
+
+    text-align:center;
+
+    padding:25px;
+
+    border:1px solid #ececec;
+
+    border-radius:18px;
+
+    transition:.3s;
+
+    height:100%;
+
+}
+
+.contact-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:var(--shadow);
+
+}
+
+.contact-card i{
+
+    margin-bottom:15px;
+
+}
+
+.contact-card h5{
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.contact-card p{
+
+    color:#666;
+
+    margin-bottom:18px;
+
+}
+
+/* =====================================================
+                HEALTH SUMMARY
+===================================================== */
+
+.list-group-item{
+
+    border:none;
+
+    border-bottom:1px solid #ececec;
+
+    padding:16px 12px;
+
+    font-weight:500;
+
+}
+
+.list-group-item:last-child{
+
+    border-bottom:none;
+
+}
+
+/* =====================================================
+                SAFETY TIP
+===================================================== */
+
+.fa-shield-heart{
+
+    color:var(--primary);
+
+}
+
+.dashboard-card p{
+
+    line-height:1.7;
+
+}
+/* =====================================================
+                DASHBOARD FOOTER
+===================================================== */
+
+.dashboard-footer{
+
+    background:#202124;
+
+    color:#ffffff;
+
+    padding:20px 30px;
+
+    margin-top:30px;
+
+}
+
+.dashboard-footer strong{
+
+    color:var(--secondary);
+
+}
+
+.footer-link{
+
+    color:#ffffff;
+
+    text-decoration:none;
+
+    margin:0 8px;
+
+    transition:.3s;
+
+}
+
+.footer-link:hover{
+
+    color:var(--secondary);
+
+}
+
+/* =====================================================
+                BACK TO TOP BUTTON
+===================================================== */
+
+.back-to-top{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    width:55px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    display:none;
+
+    z-index:999;
+
+    transition:.3s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+}
+
+.back-to-top:hover{
+
+    transform:translateY(-5px);
+
+    background:#e66d00;
+
+}
+
+/* =====================================================
+                LOADER
+===================================================== */
+
+.loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#ffffff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:99999;
+
+}
+
+.loader-spinner{
+
+    width:70px;
+
+    height:70px;
+
+    border:7px solid #eeeeee;
+
+    border-top:7px solid var(--primary);
+
+    border-radius:50%;
+
+    animation:loaderSpin 1s linear infinite;
+
+}
+
+@keyframes loaderSpin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/* =====================================================
+                MODAL
+===================================================== */
+
+.modal-content{
+
+    border:none;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+.modal-header{
+
+    border:none;
+
+}
+
+.modal-body{
+
+    padding:30px;
+
+}
+
+/* =====================================================
+                SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f1f1f1;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#e66d00;
+
+}
+
+/* =====================================================
+                TEXT SELECTION
+===================================================== */
+
+::selection{
+
+    background:var(--primary);
+
+    color:#ffffff;
+
+}
+
+/* =====================================================
+                TABLET RESPONSIVE
+===================================================== */
+
+@media(max-width:992px){
+
+    .sidebar{
+
+        left:-270px;
+
+    }
+
+    .sidebar.active{
+
+        left:0;
+
+    }
+
+    .main-content{
+
+        margin-left:0;
+
+    }
+
+    .welcome-card{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:25px;
+
+    }
+
+    .welcome-image{
+
+        width:180px;
+
+    }
+
+}
+
+/* =====================================================
+                MOBILE RESPONSIVE
+===================================================== */
+
+@media(max-width:768px){
+
+    .top-navbar{
+
+        padding:0 15px;
+
+    }
+
+    .navbar-title{
+
+        font-size:18px;
+
+    }
+
+    .welcome-section,
+
+    .dashboard-overview,
+
+    .journey-section,
+
+    .emergency-section{
+
+        padding:15px;
+
+    }
+
+    .welcome-card{
+
+        padding:25px;
+
+    }
+
+    .welcome-card h2{
+
+        font-size:26px;
+
+    }
+
+    .welcome-card p{
+
+        font-size:14px;
+
+    }
+
+    .welcome-image{
+
+        width:150px;
+
+    }
+
+    .overview-card{
+
+        padding:20px;
+
+    }
+
+    .dashboard-card .card-body{
+
+        padding:20px;
+
+    }
+
+    .gps-icon{
+
+        font-size:55px;
+
+    }
+
+    .sos-button{
+
+        width:140px;
+
+        height:140px;
+
+        font-size:32px;
+
+    }
+
+    .sos-button i{
+
+        font-size:42px;
+
+    }
+
+    #temperature{
+
+        font-size:38px;
+
+    }
+
+    .quick-btn{
+
+        height:90px;
+
+    }
+
+}
+
+/* =====================================================
+                SMALL MOBILE
+===================================================== */
+
+@media(max-width:576px){
+
+    .logo{
+
+        font-size:22px;
+
+        padding:22px;
+
+    }
+
+    .menu li a{
+
+        padding:13px 16px;
+
+        font-size:14px;
+
+    }
+
+    .top-navbar{
+
+        height:65px;
+
+    }
+
+    .user-avatar{
+
+        width:38px;
+
+        height:38px;
+
+    }
+
+    .welcome-card h2{
+
+        font-size:22px;
+
+    }
+
+    .overview-card h3{
+
+        font-size:24px;
+
+    }
+
+    .card-header-custom h4{
+
+        font-size:17px;
+
+    }
+
+    .dashboard-footer{
+
+        text-align:center;
+
+    }
+
+    .footer-link{
+
+        display:inline-block;
+
+        margin:6px;
+
+    }
+
+}
+
+/* =====================================================
+                UTILITY CLASSES
+===================================================== */
+
+.shadow-light{
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.rounded-xl{
+
+    border-radius:20px;
+
+}
+
+.text-orange{
+
+    color:var(--primary);
+
+}
+
+.bg-orange{
+
+    background:var(--primary);
+
+    color:#ffffff;
+
+}
+
+/* =====================================================
+                END OF FILE
+===================================================== */

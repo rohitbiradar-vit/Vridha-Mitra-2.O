@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Profile - VridhaMitra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .profile-card { background: white; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); width: 90%; max-width: 420px; text-align: center; overflow: hidden; }
+        .profile-header { background: #dc3545; color: white; padding: 30px 20px 20px; }
+        .profile-header i { font-size: 55px; margin-bottom: 10px; }
+        .status-box { border-radius: 12px; padding: 18px; margin-top: 25px; font-weight: bold; font-size: 16px; transition: 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="container d-flex justify-content-center">
+        <div class="profile-card">
+            <div class="profile-header">
+                <i class="fa-solid fa-truck-medical fa-beat"></i>
+                <h3 class="fw-bold m-0">Emergency Profile</h3>
+            </div>
+            
+            <div class="profile-body p-4">
+                <h6 class="text-muted mb-1 fw-bold text-uppercase">Scanned ID</h6>
+                <h4 id="veteranIdDisplay" class="fw-bold text-dark mb-4">Loading...</h4>
+                
+                <div id="statusBox" class="status-box bg-light text-primary border border-primary shadow-sm">
+                    <i class="fa-solid fa-wifi fa-fade fs-4 mb-2"></i><br>Transmitting Coordinates...
+                </div>
+
+                <button id="resolveBtn" class="btn btn-warning btn-lg w-100 mt-4 fw-bold shadow-sm d-none" onclick="resolveEmergency()">
+                    <i class="fa-solid fa-handshake-angle me-2"></i> HELP PROVIDED
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const scannedEmail = urlParams.get('user');
+        const idDisplay = document.getElementById("veteranIdDisplay");
+        const statusBox = document.getElementById("statusBox");
+        const resolveBtn = document.getElementById("resolveBtn");
+
+        if (!scannedEmail) {
+            idDisplay.textContent = "Unknown";
+            statusBox.className = "status-box bg-danger text-white shadow-sm";
+            statusBox.innerHTML = "Invalid ID Tag";
+        } else {
+            idDisplay.textContent = scannedEmail;
+            
+            async function triggerSOS() {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/nfc/sos`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ id: scannedEmail, lat: 18.4636, lng: 73.8682 }) 
+                    });
+                    if (response.ok) {
+                        statusBox.className = "status-box bg-danger text-white shadow-sm";
+                        statusBox.innerHTML = '<i class="fa-solid fa-circle-exclamation fs-4 mb-2"></i><br>SOS ALERT SENT!<br><small class="fw-normal">Central Dispatch has received your location.</small>';
+                        resolveBtn.classList.remove("d-none"); 
+                    } else {
+                        const errData = await response.json().catch(() => ({}));
+                        statusBox.className = "status-box bg-warning text-dark shadow-sm";
+                        statusBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation fs-4 mb-2"></i><br>' + (errData.detail || 'Unable to trigger SOS');
+                    }
+                } catch (error) {
+                    statusBox.innerHTML = 'Network Disconnected.';
+                }
+            }
+            triggerSOS();
+        }
+
+        async function resolveEmergency() {
+            resolveBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Processing...';
+            try {
+                const response = await fetch(`${API_BASE_URL}/nfc/resolve`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ id: scannedEmail }) 
+                });
+                
+                if (response.ok) {
+                    statusBox.className = "status-box bg-success text-white shadow-sm";
+                    statusBox.innerHTML = '<i class="fa-solid fa-circle-check fs-4 mb-2"></i><br>RESCUE COMPLETE<br><small class="fw-normal">Incident marked as resolved.</small>';
+                    resolveBtn.classList.add("d-none"); 
+                }
+            } catch (error) {
+                alert("Connection failed.");
+                resolveBtn.innerHTML = '<i class="fa-solid fa-handshake-angle me-2"></i> HELP PROVIDED';
+            }
+        }
+    </script>
+</body>
+</html>

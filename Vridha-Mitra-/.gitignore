@@ -1,0 +1,17 @@
+# Build outputs
+build/
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+*.dll
+vridhamitra_server
+vridhamitra_tests
+
+# Local environment secrets
+.env
+
+# Python leftovers
+__pycache__/
+*.pyc

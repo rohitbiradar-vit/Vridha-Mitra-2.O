@@ -1,0 +1,1052 @@
+/* =====================================================
+                GOOGLE FONT
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* =====================================================
+                ROOT VARIABLES
+===================================================== */
+
+:root{
+
+    --primary:#ff7a00;
+    --secondary:#ffb703;
+    --dark:#202124;
+    --light:#ffffff;
+    --gray:#f5f5f5;
+    --text:#555;
+
+}
+
+/* =====================================================
+                RESET
+===================================================== */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#f8f9fa;
+
+    color:var(--text);
+
+    overflow-x:hidden;
+
+}
+
+/* =====================================================
+                NAVBAR
+===================================================== */
+
+.navbar{
+
+    background:rgba(0,0,0,.85);
+
+    backdrop-filter:blur(10px);
+
+    padding:15px 0;
+
+}
+
+.navbar-brand{
+
+    color:white !important;
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+.navbar-brand i{
+
+    color:var(--secondary);
+
+}
+
+.nav-link{
+
+    color:white !important;
+
+    margin-left:20px;
+
+    transition:.3s;
+
+    font-weight:500;
+
+}
+
+.nav-link:hover{
+
+    color:var(--secondary) !important;
+
+}
+
+/* =====================================================
+                REGISTER SECTION
+===================================================== */
+
+.register-section{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:120px 0 80px;
+
+    background:linear-gradient(
+    135deg,
+    #fff8f2,
+    #ffffff);
+
+}
+
+/* =====================================================
+                LEFT PANEL
+===================================================== */
+
+.register-info h1{
+
+    font-size:54px;
+
+    font-weight:700;
+
+    color:#222;
+
+    margin-bottom:20px;
+
+}
+
+.register-info p{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    margin-bottom:35px;
+
+}
+
+.register-image{
+
+    width:90%;
+
+    animation:floatImage 4s ease-in-out infinite;
+
+}
+
+/* =====================================================
+                REGISTER CARD
+===================================================== */
+
+.register-card{
+
+    background:white;
+
+    padding:45px;
+
+    border-radius:25px;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+
+    transition:.4s;
+
+}
+
+.register-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.register-card h2{
+
+    color:#222;
+
+    font-weight:700;
+
+}
+
+.register-card p{
+
+    color:#777;
+
+}
+
+/* =====================================================
+                REGISTER ICON
+===================================================== */
+
+.register-icon{
+
+    width:90px;
+
+    height:90px;
+
+    line-height:90px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+    135deg,
+    #ff7a00,
+    #ffb703);
+
+    color:white;
+
+    font-size:38px;
+
+    margin-bottom:20px;
+
+}
+/* =====================================================
+                FORM LABELS
+===================================================== */
+
+.form-label{
+
+    font-weight:600;
+
+    color:#333;
+
+    margin-bottom:8px;
+
+}
+
+/* =====================================================
+                INPUT FIELDS
+===================================================== */
+
+.form-control,
+.form-select{
+
+    height:55px;
+
+    border-radius:12px;
+
+    border:1px solid #ddd;
+
+    padding:12px 15px;
+
+    font-size:15px;
+
+    transition:.3s;
+
+    box-shadow:none;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#ff7a00;
+
+    box-shadow:0 0 10px rgba(255,122,0,.20);
+
+}
+
+/* =====================================================
+                INPUT GROUP
+===================================================== */
+
+.input-group .form-control{
+
+    border-radius:12px 0 0 12px;
+
+}
+
+.input-group .btn{
+
+    border-radius:0 12px 12px 0;
+
+    border-color:#ddd;
+
+    background:#fff;
+
+}
+
+.input-group .btn:hover{
+
+    background:#ff7a00;
+
+    color:#fff;
+
+    border-color:#ff7a00;
+
+}
+
+/* =====================================================
+                PLACEHOLDER
+===================================================== */
+
+::placeholder{
+
+    color:#999;
+
+}
+
+/* =====================================================
+                FILE INPUT
+===================================================== */
+
+input[type="file"]{
+
+    padding:12px;
+
+    height:auto;
+
+    cursor:pointer;
+
+}
+
+input[type="file"]::file-selector-button{
+
+    background:#ff7a00;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:8px;
+
+    margin-right:12px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+input[type="file"]::file-selector-button:hover{
+
+    background:#e56700;
+
+}
+
+/* =====================================================
+                CHECKBOX
+===================================================== */
+
+.form-check{
+
+    margin-top:10px;
+
+}
+
+.form-check-input{
+
+    cursor:pointer;
+
+}
+
+.form-check-input:checked{
+
+    background:#ff7a00;
+
+    border-color:#ff7a00;
+
+}
+
+.form-check-label{
+
+    font-size:15px;
+
+    color:#555;
+
+}
+
+.form-check-label a{
+
+    color:#ff7a00;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.form-check-label a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* =====================================================
+                REGISTER BUTTON
+===================================================== */
+
+.btn-warning{
+
+    background:#ff7a00;
+
+    border:none;
+
+    color:#fff;
+
+    font-weight:600;
+
+    height:56px;
+
+    border-radius:12px;
+
+    transition:.3s;
+
+}
+
+.btn-warning:hover{
+
+    background:#e56700;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 25px rgba(255,122,0,.30);
+
+}
+
+/* =====================================================
+                LOGIN LINK
+===================================================== */
+
+.text-center a{
+
+    color:#ff7a00;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.text-center a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* =====================================================
+                FORM SPACING
+===================================================== */
+
+.mb-3{
+
+    margin-bottom:1.2rem !important;
+
+}
+
+.row{
+
+    margin-bottom:5px;
+
+}
+/* =====================================================
+                INFO BOXES
+===================================================== */
+
+.info-box{
+
+    background:#fff;
+
+    padding:35px 25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+    height:100%;
+
+}
+
+.info-box:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+
+}
+
+.info-box i{
+
+    color:#ff7a00;
+
+    margin-bottom:20px;
+
+}
+
+.info-box h4{
+
+    color:#222;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.info-box p{
+
+    color:#666;
+
+    font-size:15px;
+
+    line-height:1.7;
+
+}
+
+/* =====================================================
+                FOOTER
+===================================================== */
+
+.login-footer{
+
+    background:#202124;
+
+    color:#fff;
+
+    padding:35px 0;
+
+    text-align:center;
+
+}
+
+.login-footer hr{
+
+    border-color:rgba(255,255,255,.2);
+
+    margin-bottom:20px;
+
+}
+
+.login-footer strong{
+
+    color:#ffb703;
+
+}
+
+.login-footer p{
+
+    margin-bottom:8px;
+
+    color:#ddd;
+
+    font-size:15px;
+
+}
+
+/* =====================================================
+                CARD ANIMATION
+===================================================== */
+
+.register-card{
+
+    animation:slideUp .8s ease;
+
+}
+
+@keyframes slideUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =====================================================
+                FLOATING IMAGE
+===================================================== */
+
+@keyframes floatImage{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =====================================================
+                BUTTON ICON
+===================================================== */
+
+.btn-warning i{
+
+    margin-right:8px;
+
+}
+
+/* =====================================================
+                REGISTER CARD BORDER
+===================================================== */
+
+.register-card{
+
+    border-top:5px solid #ff7a00;
+
+}
+
+/* =====================================================
+                INPUT HOVER
+===================================================== */
+
+.form-control:hover,
+.form-select:hover{
+
+    border-color:#ffb703;
+
+}
+
+/* =====================================================
+                FILE INPUT HOVER
+===================================================== */
+
+input[type="file"]:hover{
+
+    border-color:#ff7a00;
+
+}
+
+/* =====================================================
+                SECTION SPACING
+===================================================== */
+
+section{
+
+    position:relative;
+
+}
+
+/* =====================================================
+                SMOOTH TRANSITIONS
+===================================================== */
+
+*{
+
+    transition:
+    background .3s,
+    color .3s,
+    border .3s,
+    box-shadow .3s,
+    transform .3s;
+
+}
+
+/* =====================================================
+                SHADOW UTILITIES
+===================================================== */
+
+.shadow-light{
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.shadow-medium{
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+}
+
+/* =====================================================
+                LOADER
+===================================================== */
+
+.loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+.loader-spinner{
+
+    width:60px;
+
+    height:60px;
+
+    border:6px solid #eee;
+
+    border-top:6px solid #ff7a00;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+    100%{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/* =====================================================
+                IMAGE STYLE
+===================================================== */
+
+.register-image{
+
+    filter:drop-shadow(0 15px 25px rgba(0,0,0,.15));
+
+}
+/* =====================================================
+                TABLET DEVICES
+===================================================== */
+
+@media (max-width: 992px) {
+
+    .register-section{
+
+        text-align:center;
+
+        padding:100px 0 60px;
+
+    }
+
+    .register-info{
+
+        margin-bottom:50px;
+
+    }
+
+    .register-info h1{
+
+        font-size:42px;
+
+    }
+
+    .register-info p{
+
+        font-size:17px;
+
+    }
+
+    .register-image{
+
+        width:70%;
+
+        margin:auto;
+
+    }
+
+    .register-card{
+
+        padding:35px;
+
+    }
+
+}
+
+/* =====================================================
+                MOBILE DEVICES
+===================================================== */
+
+@media (max-width:768px){
+
+    .navbar-brand{
+
+        font-size:24px;
+
+    }
+
+    .register-section{
+
+        padding:90px 15px 50px;
+
+    }
+
+    .register-info h1{
+
+        font-size:34px;
+
+    }
+
+    .register-info p{
+
+        font-size:16px;
+
+    }
+
+    .register-image{
+
+        width:85%;
+
+    }
+
+    .register-card{
+
+        padding:30px 22px;
+
+        border-radius:20px;
+
+    }
+
+    .form-control,
+
+    .form-select{
+
+        height:50px;
+
+        font-size:14px;
+
+    }
+
+    .btn-warning{
+
+        height:52px;
+
+        font-size:16px;
+
+    }
+
+    .info-box{
+
+        margin-bottom:25px;
+
+    }
+
+}
+
+/* =====================================================
+                SMALL MOBILE
+===================================================== */
+
+@media (max-width:576px){
+
+    .register-info h1{
+
+        font-size:28px;
+
+    }
+
+    .register-info p{
+
+        font-size:15px;
+
+        line-height:1.7;
+
+    }
+
+    .register-card{
+
+        padding:20px;
+
+    }
+
+    .register-icon{
+
+        width:75px;
+
+        height:75px;
+
+        line-height:75px;
+
+        font-size:30px;
+
+    }
+
+    .form-label{
+
+        font-size:14px;
+
+    }
+
+    .form-control,
+
+    .form-select{
+
+        height:48px;
+
+        font-size:14px;
+
+    }
+
+    input[type="file"]{
+
+        font-size:13px;
+
+    }
+
+    input[type="file"]::file-selector-button{
+
+        padding:8px 14px;
+
+        font-size:13px;
+
+    }
+
+    .btn-warning{
+
+        height:50px;
+
+        font-size:15px;
+
+    }
+
+    .login-footer{
+
+        padding:25px 15px;
+
+    }
+
+}
+
+/* =====================================================
+                CUSTOM SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f1f1f1;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#ff7a00;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#e56700;
+
+}
+
+/* =====================================================
+                TEXT SELECTION
+===================================================== */
+
+::selection{
+
+    background:#ff7a00;
+
+    color:#ffffff;
+
+}
+
+::-moz-selection{
+
+    background:#ff7a00;
+
+    color:#ffffff;
+
+}
+
+/* =====================================================
+                REMOVE NUMBER INPUT ARROWS
+===================================================== */
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button{
+
+    -webkit-appearance:none;
+
+    margin:0;
+
+}
+
+input[type=number]{
+
+    -moz-appearance:textfield;
+
+    appearance:textfield;
+
+}
+
+/* =====================================================
+                DISABLED BUTTON
+===================================================== */
+
+.btn:disabled{
+
+    opacity:.7;
+
+    cursor:not-allowed;
+
+}
+
+/* =====================================================
+                FOCUS ACCESSIBILITY
+===================================================== */
+
+button:focus,
+input:focus,
+select:focus{
+
+    outline:none;
+
+}
+
+/* =====================================================
+                END OF FILE
+===================================================== */
