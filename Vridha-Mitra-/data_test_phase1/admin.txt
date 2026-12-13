@@ -1,0 +1,2 @@
+# VridhaMitra Admin Accounts v1 | fields: id|username|full_name|email|mobile|password_hash|designation|created|last_login
+1|admin@vm.in|Dr. Ananya|admin@vm.in|9876543210|$pbkdf2-sha256$15000$1349835896e9e9d812f8699da6aa9f5a$836a916dda5efebc11b747b47c3eeabe7cac7cf70d3bd6dd242ee5a91a58fa0e|System Administrator|2026-12-13 11:53:35|2026-12-13 11:53:35

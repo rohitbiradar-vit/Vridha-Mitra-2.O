@@ -46,7 +46,9 @@ namespace vridhamitra {
 struct HttpRequest {
     std::string method;
     std::string path;
+    std::string path_param;
     std::string raw_query;
+    std::string client_ip;
     std::unordered_map<std::string, std::string> query_params;
     std::unordered_map<std::string, std::string> headers; // lowercased keys
     std::string body;
@@ -125,6 +127,18 @@ public:
         route("POST", path, std::move(handler));
     }
 
+    void put(const std::string& path, RouteHandler handler) {
+        route("PUT", path, std::move(handler));
+    }
+
+    void del(const std::string& path, RouteHandler handler) {
+        route("DELETE", path, std::move(handler));
+    }
+
+    void addPrefixRoute(const std::string& method, const std::string& prefix, RouteHandler handler) {
+        prefix_routes_.push_back(PrefixRoute{method, prefix, std::move(handler)});
+    }
+
     void setStaticDir(const std::string& dir) {
         static_dir_ = dir;
         while (!static_dir_.empty() && (static_dir_.back() == '/' || static_dir_.back() == '\\')) {
@@ -133,6 +147,40 @@ public:
     }
 
     int boundPort() const { return bound_port_; }
+
+    bool serveStaticPath(const std::string& relPath, HttpResponse& res, bool headOnly = false) const {
+        if (static_dir_.empty()) return false;
+        if (relPath.find("..") != std::string::npos ||
+            relPath.find('\\') != std::string::npos ||
+            relPath.find('\0') != std::string::npos ||
+            relPath.find("/.") != std::string::npos ||
+            relPath.compare(0, 9, "/backend/") == 0 ||
+            relPath == "/backend" ||
+            relPath.compare(0, 6, "/data/") == 0 ||
+            relPath == "/data" ||
+            relPath.compare(0, 12, "/migrations/") == 0 ||
+            relPath == "/migrations") {
+            return false;
+        }
+        std::string fullPath = static_dir_ + relPath;
+        std::ifstream ifs(fullPath.c_str(), std::ios::binary | std::ios::ate);
+        if (!ifs.is_open()) return false;
+
+        std::streamsize size = ifs.tellg();
+        if (size < 0) return false;
+        ifs.seekg(0, std::ios::beg);
+
+        std::string content(static_cast<size_t>(size), '\0');
+        if (size > 0 && !ifs.read(&content[0], size)) return false;
+
+        res.status = 200;
+        res.content_type = mimeTypeForPath(relPath);
+        res.body = headOnly ? "" : std::move(content);
+        if (headOnly) {
+            res.headers["Content-Length"] = std::to_string(size);
+        }
+        return true;
+    }
 
     bool bindAndListen(const std::string& host, int port, std::string& error) {
 #ifdef _WIN32
@@ -206,7 +254,7 @@ public:
                 continue;
             }
 
-            dispatchClient(clientSock);
+            dispatchClient(clientSock, ::inet_ntoa(clientAddr.sin_addr));
         }
     }
 
@@ -252,11 +300,18 @@ private:
     static constexpr size_t kMaxHeaderBytes = 64 * 1024;
     static constexpr size_t kMaxBodyBytes = 4 * 1024 * 1024;
 
+    struct PrefixRoute {
+        std::string method;
+        std::string prefix;
+        RouteHandler handler;
+    };
+
     SocketHandle listen_sock_;
     std::atomic<bool> running_;
     int bound_port_;
     std::string static_dir_;
     std::unordered_map<std::string, RouteHandler> routes_;
+    std::vector<PrefixRoute> prefix_routes_;
 #ifdef _WIN32
     bool wsa_ok_ = false;
 #endif
@@ -264,30 +319,32 @@ private:
     struct ClientTask {
         HttpServer* server;
         SocketHandle sock;
+        std::string client_ip;
     };
 
 #ifdef _WIN32
     static unsigned __stdcall clientThreadEntry(void* arg) {
         ClientTask* task = static_cast<ClientTask*>(arg);
-        task->server->handleClient(task->sock);
+        task->server->handleClient(task->sock, task->client_ip);
         delete task;
         return 0;
     }
 #endif
 
-    void dispatchClient(SocketHandle clientSock) {
+    void dispatchClient(SocketHandle clientSock, const char* ipCStr) {
+        std::string ip = ipCStr ? std::string(ipCStr) : "127.0.0.1";
 #ifdef _WIN32
-        ClientTask* task = new ClientTask{this, clientSock};
+        ClientTask* task = new ClientTask{this, clientSock, ip};
         uintptr_t h = _beginthreadex(nullptr, 0, &HttpServer::clientThreadEntry, task, 0, nullptr);
         if (h == 0) {
             delete task;
-            handleClient(clientSock);
+            handleClient(clientSock, ip);
         } else {
             CloseHandle(reinterpret_cast<HANDLE>(h));
         }
 #else
-        std::thread([this, clientSock]() {
-            this->handleClient(clientSock);
+        std::thread([this, clientSock, ip]() {
+            this->handleClient(clientSock, ip);
         }).detach();
 #endif
     }
@@ -331,6 +388,7 @@ private:
             case 405: return "Method Not Allowed";
             case 409: return "Conflict";
             case 413: return "Payload Too Large";
+            case 429: return "Too Many Requests";
             case 500: return "Internal Server Error";
             default:  return "OK";
         }
@@ -479,7 +537,11 @@ private:
             relPath.find('\0') != std::string::npos ||
             relPath.find("/.") != std::string::npos ||
             relPath.compare(0, 9, "/backend/") == 0 ||
-            relPath == "/backend") {
+            relPath == "/backend" ||
+            relPath.compare(0, 6, "/data/") == 0 ||
+            relPath == "/data" ||
+            relPath.compare(0, 12, "/migrations/") == 0 ||
+            relPath == "/migrations") {
             return false;
         }
 
@@ -543,7 +605,7 @@ private:
         }
     }
 
-    void handleClient(SocketHandle clientSock) {
+    void handleClient(SocketHandle clientSock, const std::string& clientIp) {
 #ifdef _WIN32
         DWORD timeoutMs = 5000;
         ::setsockopt(clientSock, SOL_SOCKET, SO_RCVTIMEO,
@@ -559,6 +621,7 @@ private:
 #endif
 
         HttpRequest req;
+        req.client_ip = clientIp;
         int parseErrorStatus = 400;
         if (!readRequest(clientSock, req, parseErrorStatus)) {
             closeSocket(clientSock);
@@ -577,9 +640,27 @@ private:
 
         std::string routeKey = req.method + " " + req.path;
         auto it = routes_.find(routeKey);
-        if (it != routes_.end()) {
+        RouteHandler matchedPrefix;
+        if (it == routes_.end()) {
+            for (size_t i = 0; i < prefix_routes_.size(); ++i) {
+                const PrefixRoute& pr = prefix_routes_[i];
+                if (pr.method == req.method &&
+                    req.path.size() > pr.prefix.size() &&
+                    req.path.compare(0, pr.prefix.size(), pr.prefix) == 0) {
+                    req.path_param = req.path.substr(pr.prefix.size());
+                    matchedPrefix = pr.handler;
+                    break;
+                }
+            }
+        }
+
+        if (it != routes_.end() || matchedPrefix) {
             try {
-                it->second(req, res);
+                if (it != routes_.end()) {
+                    it->second(req, res);
+                } else {
+                    matchedPrefix(req, res);
+                }
             } catch (const std::exception& ex) {
                 JsonValue err = JsonValue::object();
                 err["detail"] = std::string(ex.what());

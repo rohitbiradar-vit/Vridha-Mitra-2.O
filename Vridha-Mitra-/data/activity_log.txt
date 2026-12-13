@@ -1,0 +1,10 @@
+# VridhaMitra Activity Log v1 | fields: timestamp|action_type|entity_type|entity_id|summary
+2026-12-13 10:07:43|admin_created|admin|1|Registered admin account: Rohit Biradar
+2026-12-13 11:15:07|veteran_registered|veteran|VM001|Registered veteran Atharva bodke (VM001)
+2026-12-13 11:15:07|family_added|family|VM001|Added family contact Bodke (Father) for Atharva bodke
+2026-12-13 11:37:43|veteran_registered|veteran|VM002|Registered veteran Aditya Bondge (VM002)
+2026-12-13 11:37:43|family_added|family|VM002|Added family contact Bondge (father) for Aditya Bondge
+2026-12-13 11:37:43|emergency_link_generated|veteran|VM002|Generated emergency QR link for Aditya Bondge (VM002)
+2026-12-13 11:58:34|veteran_registered|veteran|VM-003|Registered veteran Shreyash Patil (VM-003)
+2026-12-13 11:58:34|family_added|family|VM-003|Added family contact Sanjav (Father) for Shreyash Patil
+2026-12-13 11:58:34|emergency_link_generated|veteran|VM-003|Generated emergency link for Shreyash Patil (VM-003)

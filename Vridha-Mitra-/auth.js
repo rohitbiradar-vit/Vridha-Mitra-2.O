@@ -1,84 +1,141 @@
-const regForm = document.getElementById("registerForm");
-if (regForm) {
-    regForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        
-        const payload = {
-            first_name: document.getElementById("regFirst").value,
-            last_name: document.getElementById("regLast").value,
-            username: document.getElementById("regUser").value,
-            mobile: document.getElementById("mobile").value,
-            password: document.getElementById("regPass").value,
-            role: "veteran", 
-            age: document.getElementById("age").value || null,
-            gender: document.getElementById("gender").value || null,
-            blood_group: document.getElementById("bloodGroup").value || null,
-            emergency_contact: document.getElementById("emergencyContact").value || null,
-            aadhaar: document.getElementById("aadhaar").value || null
-        };
+// ============================================================================
+// VridhaMitra Phase 1 — Admin Login & First-Time Setup Workflow
+// ============================================================================
 
-        const registerBtn = document.getElementById("registerBtn");
-        registerBtn.innerHTML = "Creating...";
-        registerBtn.disabled = true;
-
-        try {
-            const response = await fetch(`${API_BASE_URL}/register`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
-            });
-            
-            if (!response.ok) {
-                alert("Database Error! Email might already exist.");
-            } else {
-                alert("Account created successfully!");
-                window.location.href = "login.html";
-            }
-        } catch (error) {
-            alert("Network Error.");
-        } finally {
-            registerBtn.innerHTML = "Create Account";
-            registerBtn.disabled = false;
-        }
-    });
+function setInlineAlert(elementId, message, type) {
+    const box = document.getElementById(elementId);
+    if (!box) return;
+    if (!message) {
+        box.className = "alert d-none";
+        box.textContent = "";
+        return;
+    }
+    box.className = `alert alert-${type} shadow-sm small`;
+    box.textContent = message;
 }
 
-const logForm = document.getElementById("loginForm");
-if (logForm) {
-    logForm.addEventListener("submit", async (e) => {
+(function initLoginPage() {
+    const loginForm = document.getElementById("loginForm");
+    const setupForm = document.getElementById("adminSetupForm");
+    if (!loginForm) return;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("expired") === "1") {
+        setInlineAlert("authAlert", "Your session expired. Please sign in again.", "warning");
+    }
+
+    // Redirect immediately if already authenticated
+    (async () => {
+        if (typeof VridhaAuth !== "undefined" && VridhaAuth.isLoggedIn()) {
+            const resp = await VridhaAuth.apiFetch("/auth/me", { skipAuthRedirect: true }).catch(() => null);
+            if (resp && resp.ok) {
+                window.location.href = "dashboard.html";
+                return;
+            }
+            VridhaAuth.clearSession();
+        }
+
+        // Check if admin.txt needs initial administrator setup
+        try {
+            const stResp = await fetch(`${API_BASE_URL}/auth/setup-status`);
+            if (stResp.ok) {
+                const st = await stResp.json();
+                if (st.needs_setup && setupForm) {
+                    loginForm.classList.add("d-none");
+                    setupForm.classList.remove("d-none");
+                    document.getElementById("authHeading").textContent = "Initial Admin Setup";
+                }
+            }
+        } catch (e) {
+            setInlineAlert("authAlert", "Cannot reach the VridhaMitra server. Please ensure the server is running.", "warning");
+        }
+    })();
+
+    // Standard Admin Login
+    loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const user = document.getElementById("loginUser").value;
+        setInlineAlert("authAlert", "", "info");
+
+        const user = document.getElementById("loginUser").value.trim();
         const pass = document.getElementById("loginPass").value;
+        const btn = loginForm.querySelector('button[type="submit"]');
+        const orig = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing In...';
 
         try {
-            const response = await fetch(`${API_BASE_URL}/login`, {
+            const resp = await fetch(`${API_BASE_URL}/login`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ username: user, password: pass })
             });
-            const data = await response.json();
-            
-            if (response.ok) {
-                localStorage.setItem("userEmail", user);
-                localStorage.setItem("userRole", data.role);
-                localStorage.setItem("userMobile", data.mobile);
-                localStorage.setItem("userFirstName", data.first_name); 
-                window.location.href = "dashboard.html"; 
+            const data = await resp.json().catch(() => ({}));
+            if (resp.ok && data.access_token) {
+                VridhaAuth.saveSession(data);
+                window.location.href = "dashboard.html";
             } else {
-                alert("Login Failed: Invalid credentials");
+                setInlineAlert("authAlert", data.detail || "Invalid admin credentials.", "danger");
             }
-        } catch (error) {
-            alert("Network Error. Is the C++ backend server running?");
+        } catch (err) {
+            setInlineAlert("authAlert", "Network error. Start vridhamitra_server and try again.", "danger");
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = orig;
         }
     });
-}
 
-const togglePassword = document.getElementById("togglePassword");
-const loginPass = document.getElementById("loginPass");
-if (togglePassword && loginPass) {
-    togglePassword.addEventListener("click", () => {
-        const type = loginPass.type === "password" ? "text" : "password";
-        loginPass.type = type;
-        togglePassword.innerHTML = type === "password" ? '<i class="fa-solid fa-eye"></i>' : '<i class="fa-solid fa-eye-slash"></i>';
-    });
-}
+    // First-Time Setup
+    if (setupForm) {
+        setupForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            setInlineAlert("authAlert", "", "info");
+
+            const payload = {
+                full_name: document.getElementById("setupFullName").value.trim(),
+                email: document.getElementById("setupEmail").value.trim(),
+                username: document.getElementById("setupEmail").value.trim(),
+                mobile: document.getElementById("setupMobile").value.trim(),
+                designation: document.getElementById("setupDesignation").value.trim(),
+                password: document.getElementById("setupPassword").value
+            };
+
+            const btn = setupForm.querySelector('button[type="submit"]');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating Admin...';
+
+            try {
+                const resp = await fetch(`${API_BASE_URL}/auth/setup`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await resp.json().catch(() => ({}));
+                if (!resp.ok) {
+                    setInlineAlert("authAlert", data.detail || "Setup failed.", "danger");
+                } else {
+                    setInlineAlert("authAlert", "Initial Admin created securely! Please sign in now.", "success");
+                    setupForm.classList.add("d-none");
+                    loginForm.classList.remove("d-none");
+                    document.getElementById("authHeading").textContent = "Admin Sign In";
+                    document.getElementById("loginUser").value = payload.email;
+                }
+            } catch (err) {
+                setInlineAlert("authAlert", "Network error reaching backend.", "danger");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = orig;
+            }
+        });
+    }
+
+    const toggleBtn = document.getElementById("togglePassword");
+    const passInput = document.getElementById("loginPass");
+    if (toggleBtn && passInput) {
+        toggleBtn.addEventListener("click", () => {
+            const isPass = passInput.type === "password";
+            passInput.type = isPass ? "text" : "password";
+            toggleBtn.innerHTML = isPass ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+        });
+    }
+})();

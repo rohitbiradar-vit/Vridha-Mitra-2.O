@@ -3,76 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emergency Profile - VridhaMitra</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Emergency Profile | VridhaMitra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <style>
-        body { background-color: #f8f9fa; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .profile-card { background: white; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); width: 90%; max-width: 420px; text-align: center; overflow: hidden; }
-        .profile-header { background: #dc3545; color: white; padding: 30px 20px 20px; }
-        .profile-header i { font-size: 55px; margin-bottom: 10px; }
-        .status-box { border-radius: 12px; padding: 18px; margin-top: 25px; font-weight: bold; font-size: 16px; transition: 0.3s; }
+        body { background-color: #f4f6fa; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+        .profile-card { background: white; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.12); width: 100%; max-width: 460px; text-align: center; overflow: hidden; }
+        .profile-header { background: #dc3545; color: white; padding: 28px 20px 20px; }
+        .profile-header i { font-size: 52px; margin-bottom: 10px; }
+        .status-box { border-radius: 12px; padding: 18px; margin-top: 20px; font-weight: bold; font-size: 16px; transition: 0.3s; }
     </style>
 </head>
 <body>
-    <div class="container d-flex justify-content-center">
-        <div class="profile-card">
-            <div class="profile-header">
-                <i class="fa-solid fa-truck-medical fa-beat"></i>
-                <h3 class="fw-bold m-0">Emergency Profile</h3>
-            </div>
-            
-            <div class="profile-body p-4">
-                <h6 class="text-muted mb-1 fw-bold text-uppercase">Scanned ID</h6>
-                <h4 id="veteranIdDisplay" class="fw-bold text-dark mb-4">Loading...</h4>
-                
-                <div id="statusBox" class="status-box bg-light text-primary border border-primary shadow-sm">
-                    <i class="fa-solid fa-wifi fa-fade fs-4 mb-2"></i><br>Transmitting Coordinates...
-                </div>
+    <div class="profile-card">
+        <div class="profile-header">
+            <i class="fa-solid fa-truck-medical fa-beat"></i>
+            <h3 class="fw-bold m-0">Emergency Profile</h3>
+        </div>
 
-                <button id="resolveBtn" class="btn btn-warning btn-lg w-100 mt-4 fw-bold shadow-sm d-none" onclick="resolveEmergency()">
-                    <i class="fa-solid fa-handshake-angle me-2"></i> HELP PROVIDED
-                </button>
+        <div class="p-4">
+            <h6 class="text-muted mb-1 fw-bold text-uppercase">Identified Veteran</h6>
+            <h4 id="veteranIdDisplay" class="fw-bold text-dark mb-1">Loading...</h4>
+            <div id="veteranMetaDisplay" class="small text-muted mb-3"></div>
+
+            <div id="statusBox" class="status-box bg-light text-primary border border-primary shadow-sm">
+                <i class="fa-solid fa-wifi fa-fade fs-4 mb-2"></i><br>Connecting to Dispatch...
+            </div>
+
+            <button id="resolveBtn" class="btn btn-warning btn-lg w-100 mt-4 fw-bold shadow-sm d-none" onclick="resolveEmergency()">
+                <i class="fa-solid fa-handshake-angle me-2"></i> HELP PROVIDED (RESOLVE)
+            </button>
+
+            <div class="mt-3">
+                <a href="scan.html" class="small text-decoration-none">Open Full QR/NFC Scanner</a>
             </div>
         </div>
     </div>
 
-    <script src="config.js"></script>
+    <script src="/config.js"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
-        const scannedEmail = urlParams.get('user');
+        const qrToken = urlParams.get("token");
+        const nfcUid = urlParams.get("nfc_uid");
+        const legacyUser = urlParams.get("user");
+
         const idDisplay = document.getElementById("veteranIdDisplay");
+        const metaDisplay = document.getElementById("veteranMetaDisplay");
         const statusBox = document.getElementById("statusBox");
         const resolveBtn = document.getElementById("resolveBtn");
 
-        if (!scannedEmail) {
-            idDisplay.textContent = "Unknown";
-            statusBox.className = "status-box bg-danger text-white shadow-sm";
-            statusBox.innerHTML = "Invalid ID Tag";
-        } else {
-            idDisplay.textContent = scannedEmail;
-            
-            async function triggerSOS() {
-                try {
-                    const response = await fetch(`${API_BASE_URL}/nfc/sos`, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ id: scannedEmail, lat: 18.4636, lng: 73.8682 }) 
-                    });
-                    if (response.ok) {
-                        statusBox.className = "status-box bg-danger text-white shadow-sm";
-                        statusBox.innerHTML = '<i class="fa-solid fa-circle-exclamation fs-4 mb-2"></i><br>SOS ALERT SENT!<br><small class="fw-normal">Central Dispatch has received your location.</small>';
-                        resolveBtn.classList.remove("d-none"); 
-                    } else {
-                        const errData = await response.json().catch(() => ({}));
-                        statusBox.className = "status-box bg-warning text-dark shadow-sm";
-                        statusBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation fs-4 mb-2"></i><br>' + (errData.detail || 'Unable to trigger SOS');
-                    }
-                } catch (error) {
-                    statusBox.innerHTML = 'Network Disconnected.';
-                }
+        let activeResolveKey = qrToken || nfcUid || legacyUser || "";
+
+        async function runAutoSos() {
+            if (!activeResolveKey) {
+                idDisplay.textContent = "Unknown";
+                statusBox.className = "status-box bg-danger text-white shadow-sm";
+                statusBox.innerHTML = "Invalid ID Tag. Provide ?token=, ?nfc_uid=, or ?user=.";
+                return;
             }
-            triggerSOS();
+
+            try {
+                if (qrToken) {
+                    const idResp = await fetch(`${API_BASE_URL}/emergency/identify/${encodeURIComponent(qrToken)}`);
+                    const idData = await idResp.json().catch(() => ({}));
+                    if (!idResp.ok || !idData.veteran) {
+                        statusBox.className = "status-box bg-danger text-white shadow-sm";
+                        statusBox.textContent = idData.detail || "Invalid or revoked QR token";
+                        return;
+                    }
+                    idDisplay.textContent = idData.veteran.full_name;
+                    metaDisplay.textContent = `Blood: ${idData.veteran.blood_group} • Caretaker: ${idData.veteran.caretaker_name}`;
+                } else {
+                    idDisplay.textContent = nfcUid || legacyUser;
+                }
+
+                const endpoint = (qrToken || nfcUid) ? "/emergency/sos" : "/nfc/sos";
+                const payload = qrToken
+                    ? { qr_token: qrToken, lat: 18.4636, lng: 73.8682, category: "Medical Emergency" }
+                    : nfcUid
+                        ? { nfc_uid: nfcUid, lat: 18.4636, lng: 73.8682, category: "Medical Emergency" }
+                        : { id: legacyUser, lat: 18.4636, lng: 73.8682 };
+
+                const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json().catch(() => ({}));
+                if (response.ok) {
+                    statusBox.className = "status-box bg-danger text-white shadow-sm";
+                    statusBox.innerHTML = `<i class="fa-solid fa-circle-exclamation fs-4 mb-2"></i><br>SOS ALERT SENT!<br><small class="fw-normal">Event #${data.event_id || "-"} • Assigned caretaker notified.</small>`;
+                    resolveBtn.classList.remove("d-none");
+                } else {
+                    statusBox.className = "status-box bg-warning text-dark shadow-sm";
+                    statusBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation fs-4 mb-2"></i><br>' + escapeHtml(data.detail || "Unable to trigger SOS");
+                }
+            } catch (error) {
+                statusBox.innerHTML = "Network Disconnected.";
+            }
         }
 
         async function resolveEmergency() {
@@ -81,19 +109,20 @@
                 const response = await fetch(`${API_BASE_URL}/nfc/resolve`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ id: scannedEmail }) 
+                    body: JSON.stringify({ id: activeResolveKey })
                 });
-                
                 if (response.ok) {
                     statusBox.className = "status-box bg-success text-white shadow-sm";
                     statusBox.innerHTML = '<i class="fa-solid fa-circle-check fs-4 mb-2"></i><br>RESCUE COMPLETE<br><small class="fw-normal">Incident marked as resolved.</small>';
-                    resolveBtn.classList.add("d-none"); 
+                    resolveBtn.classList.add("d-none");
                 }
             } catch (error) {
                 alert("Connection failed.");
-                resolveBtn.innerHTML = '<i class="fa-solid fa-handshake-angle me-2"></i> HELP PROVIDED';
+                resolveBtn.innerHTML = '<i class="fa-solid fa-handshake-angle me-2"></i> HELP PROVIDED (RESOLVE)';
             }
         }
+
+        runAutoSos();
     </script>
 </body>
 </html>

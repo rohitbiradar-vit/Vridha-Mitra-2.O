@@ -1,905 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>VridhaMitra | Smart Emergency Assistance System</title>
-
-    <!-- Bootstrap -->
+    <title>VridhaMitra | Elderly Care &amp; Veteran Assistance Platform</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-    <!-- Google Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; color: #0f172a; background: #ffffff; }
+        .vm-hero { background: linear-gradient(135deg, #091b2d 0%, #0f2942 55%, #0d9488 100%); color: #fff; padding: 110px 0 85px; }
+        .vm-feature-card { border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px; height: 100%; background: #fff; transition: transform 0.2s, box-shadow 0.2s; }
+        .vm-feature-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15,41,66,0.08); }
+        .vm-stat-band { background: #f3f6fb; padding: 55px 0; }
+    </style>
 </head>
-
 <body>
 
-<!-- ===================== NAVBAR ====================== -->
-
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-
-<div class="container">
-
-<a class="navbar-brand fw-bold" href="#">
-
-<i class="fa-solid fa-shield-heart"></i>
-
-VridhaMitra
-
-</a>
-
-<button class="navbar-toggler"
-type="button"
-data-bs-toggle="collapse"
-data-bs-target="#navbarNav">
-
-<span class="navbar-toggler-icon"></span>
-
-</button>
-
-<div class="collapse navbar-collapse"
-id="navbarNav">
-
-<ul class="navbar-nav ms-auto">
-
-<li class="nav-item">
-
-<a class="nav-link active"
-href="#">Home</a>
-
-</li>
-
-<li class="nav-item">
-
-<a class="nav-link"
-href="#about">About</a>
-
-</li>
-
-<li class="nav-item">
-
-<a class="nav-link"
-href="#features">Features</a>
-
-</li>
-
-<li class="nav-item">
-
-<a class="nav-link"
-href="#workflow">Workflow</a>
-
-</li>
-
-<li class="nav-item">
-
-<a class="nav-link"
-href="#contact">Contact</a>
-
-</li>
-
-<li class="nav-item ms-3">
-
-<a href="login.html"
-class="btn btn-warning px-4">
-
-Login
-
-</a>
-
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm" style="background: rgba(9,27,45,0.96); backdrop-filter: blur(8px);">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <i class="fa-solid fa-shield-heart text-warning me-2"></i>VridhaMitra
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#homeNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="homeNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="workflow.html">Workflow</a></li>
+                <li class="nav-item ms-lg-2">
+                    <a href="login.html" id="navAuthBtn" class="btn btn-warning fw-semibold px-4">
+                        <i class="fa-solid fa-user-shield me-1"></i> Admin Portal
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
 </nav>
 
-<!-- ================= HERO SECTION ================= -->
-
-<section class="hero">
-
-<div class="container">
-
-<div class="row align-items-center">
-
-<div class="col-lg-6">
-
-<h1>
-
-Protecting Every Veteran
-
-With Smart Technology
-
-</h1>
-
-<p>
-
-VridhaMitra is an offline-first NFC-enabled emergency assistance
-platform specially designed for the Journey.
-Families receive live updates while volunteers and hospitals
-can instantly access medical information during emergencies.
-
-</p>
-
-<div class="mt-4">
-
-<a href="register.html"
-class="btn btn-warning btn-lg">
-
-Register Now
-
-</a>
-
-<a href="#features"
-class="btn btn-outline-light btn-lg ms-3">
-
-Learn More
-
-</a>
-
-</div>
-
-</div>
-
-<div class="col-lg-6 text-center">
-
-<img src="hero-bg.jpg.png"
-class="img-fluid hero-image"
-alt="VridhaMitra">
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ================= ABOUT ================= -->
-
-<section id="about"
-class="py-5">
-
-<div class="container">
-
-<div class="row">
-
-<div class="col-lg-6">
-
-<img src="about.png"
-class="img-fluid rounded shadow">
-
-</div>
-
-<div class="col-lg-6">
-
-<h2>
-
-About VridhaMitra
-
-</h2>
-
-<p>
-
-VridhaMitra is a Smart Emergency Assistance System
-designed especially for Veteran participating in the
-Journey.
-
-It enables volunteers, hospitals,
-family members and authorities
-to communicate quickly even when
-internet connectivity is poor.
-
-</p>
-
-<p>
-
-Each registered Veteran receives an NFC-enabled
-identity card linked with emergency contacts,
-medical history and location information.
-
-</p>
-
-<div class="row mt-4">
-
-<div class="col-md-6">
-
-<div class="info-box">
-
-<i class="fa-solid fa-location-dot"></i>
-
-<h5>Live Tracking</h5>
-
-<p>
-
-Family members can monitor journey status.
-
-</p>
-
-</div>
-
-</div>
-
-<div class="col-md-6">
-
-<div class="info-box">
-
-<i class="fa-solid fa-heart-pulse"></i>
-
-<h5>Medical Safety</h5>
-
-<p>
-
-Instant access to blood group,
-allergies and emergency details.
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ================= FEATURES ================= -->
-
-<section id="features"
-class="features py-5">
-
-<div class="container">
-
-<div class="text-center mb-5">
-
-<h2>
-
-Our Key Features
-
-</h2>
-
-<p>
-
-Designed to make every Veteran's journey
-safe and connected.
-
-</p>
-
-</div>
-
-<div class="row g-4">
-
-<div class="col-lg-4">
-
-<div class="feature-card">
-
-<i class="fa-solid fa-id-card"></i>
-
-<h4>
-
-NFC Smart Card
-
-</h4>
-
-<p>
-
-Stores medical records,
-emergency contacts
-and unique Veteran ID.
-
-</p>
-
-</div>
-
-</div>
-
-<div class="col-lg-4">
-
-<div class="feature-card">
-
-<i class="fa-solid fa-triangle-exclamation"></i>
-
-<h4>
-
-Emergency SOS
-
-</h4>
-
-<p>
-
-One-click emergency request
-to volunteers and hospitals.
-
-</p>
-
-</div>
-
-</div>
-
-<div class="col-lg-4">
-
-<div class="feature-card">
-
-<i class="fa-solid fa-users"></i>
-
-<h4>
-
-Family Updates
-
-</h4>
-
-<p>
-
-Real-time status notifications
-for family members.
-
-</p>
-
-</div>
-
-</div>
-
-<div class="col-lg-4">
-
-<div class="feature-card">
-
-<i class="fa-solid fa-hospital"></i>
-
-<h4>
-
-Hospital Access
-
-</h4>
-
-<p>
-
-Hospitals instantly retrieve
-patient details through NFC.
-
-</p>
-
-</div>
-
-</div>
-
-<div class="col-lg-4">
-
-<div class="feature-card">
-
-<i class="fa-solid fa-map-location-dot"></i>
-
-<h4>
-
-Journey Tracking
-
-</h4>
-
-<p>
-
-Track important checkpoints
-throughout the pilgrimage.
-
-</p>
-
-</div>
-
-</div>
-
-<div class="col-lg-4">
-
-<div class="feature-card">
-
-<i class="fa-solid fa-wifi"></i>
-
-<h4>
-
-Offline Support
-
-</h4>
-
-<p>
-
-Works even in poor
-network conditions.
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ================= WORKFLOW ================= -->
-
-<section id="workflow"
-class="py-5">
-
-<div class="container">
-
-<div class="text-center mb-5">
-
-<h2>
-
-How VridhaMitra Works
-
-</h2>
-
-</div>
-
-<div class="row text-center">
-
-<div class="col-lg-3">
-
-<div class="step-box">
-
-<div class="step-number">
-
-1
-
-</div>
-
-<h4>
-
-Register
-
-</h4>
-
-<p>
-
-Create your Veteran account.
-
-</p>
-
-</div>
-
-</div>
-
-<div class="col-lg-3">
-
-<div class="step-box">
-
-<div class="step-number">
-
-2
-
-</div>
-
-<h4>
-
-Receive NFC Card
-
-</h4>
-
-<p>
-
-Unique identity card linked
-with your profile.
-
-</p>
-
-</div>
-
-</div>
-
-<div class="col-lg-3">
-
-<div class="step-box">
-
-<div class="step-number">
-
-3
-
-</div>
-
-<h4>
-
-Travel Safely
-
-</h4>
-
-<p>
-
-Location and health data
-remain available.
-
-</p>
-
-</div>
-
-</div>
-            <div class="col-lg-3">
-
-                <div class="step-box">
-
-                    <div class="step-number">
-
-                        4
-
-                    </div>
-
-                    <h4>
-
-                        Get Emergency Help
-
-                    </h4>
-
-                    <p>
-
-                        SOS alerts volunteers,
-                        hospitals and family
-                        members instantly.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ================= STATISTICS ================= -->
-
-<section class="statistics py-5">
-
+<section class="vm-hero">
     <div class="container">
-
-        <div class="row text-center">
-
-            <div class="col-md-3">
-
-                <div class="stat-card">
-
-                    <i class="fa-solid fa-person-walking"></i>
-
-                    <h2>0</h2>
-
-                    <p>Veterans Supported</p>
-
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="badge bg-warning text-dark px-3 py-2 mb-3 fw-semibold">ELDERLY CARE &amp; EMERGENCY ASSISTANCE</span>
+                <h1 class="display-5 fw-bold mb-3">Protecting Every Veteran With Reliable Medical &amp; Family Records</h1>
+                <p class="lead opacity-90 mb-4">
+                    VridhaMitra centralizes veteran health profiles, blood groups, allergies, family contacts, and saved locations with instant emergency QR access for responders.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="login.html" id="heroCtaBtn" class="btn btn-warning btn-lg fw-bold px-4">
+                        Open Admin Console
+                    </a>
+                    <a href="workflow.html" class="btn btn-outline-light btn-lg px-4">
+                        Explore Workflow
+                    </a>
                 </div>
-
             </div>
-
-            <div class="col-md-3">
-
-                <div class="stat-card">
-
-                    <i class="fa-solid fa-user-group"></i>
-
-                    <h2>0</h2>
-
-                    <p>Volunteers</p>
-
-                </div>
-
+            <div class="col-lg-6 text-center">
+                <img src="hero-bg.jpg.png" class="img-fluid rounded-4 shadow-lg" alt="VridhaMitra Healthcare" style="max-height: 380px; object-fit: cover;">
             </div>
-
-            <div class="col-md-3">
-
-                <div class="stat-card">
-
-                    <i class="fa-solid fa-hospital"></i>
-
-                    <h2>0</h2>
-
-                    <p>Hospitals Connected</p>
-
-                </div>
-
-            </div>
-
-            <div class="col-md-3">
-
-                <div class="stat-card">
-
-                    <i class="fa-solid fa-shield-heart"></i>
-
-                    <h2>24 × 7</h2>
-
-                    <p>Emergency Support</p>
-
-                </div>
-
-            </div>
-
         </div>
-
     </div>
-
 </section>
 
-<!-- ================= FAQ ================= -->
-
-<section class="faq py-5">
-
+<!-- Live File-Backed Statistics -->
+<section class="vm-stat-band">
     <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3">
+                <div class="bg-white rounded-4 p-4 border shadow-sm">
+                    <i class="fa-solid fa-person-cane fa-2x text-primary mb-2"></i>
+                    <h2 class="fw-bold mb-0" id="statVeterans">0</h2>
+                    <small class="text-muted">Registered Veterans</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="bg-white rounded-4 p-4 border shadow-sm">
+                    <i class="fa-solid fa-people-roof fa-2x text-success mb-2"></i>
+                    <h2 class="fw-bold mb-0" id="statFamily">0</h2>
+                    <small class="text-muted">Family Contacts</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="bg-white rounded-4 p-4 border shadow-sm">
+                    <i class="fa-solid fa-shield-check fa-2x text-info mb-2"></i>
+                    <h2 class="fw-bold mb-0" id="statActive">0</h2>
+                    <small class="text-muted">Active Profiles</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="bg-white rounded-4 p-4 border shadow-sm">
+                    <i class="fa-solid fa-qrcode fa-2x text-warning mb-2"></i>
+                    <h2 class="fw-bold mb-0">QR Ready</h2>
+                    <small class="text-muted">Emergency ID Cards</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
+<!-- Features -->
+<section class="py-5">
+    <div class="container py-3">
         <div class="text-center mb-5">
-
-            <h2>
-
-                Frequently Asked Questions
-
-            </h2>
-
+            <h2 class="fw-bold">Platform Capabilities &amp; Roadmap</h2>
+            <p class="text-muted">Designed for clear, dependable veteran care, family coordination, and rapid emergency lookup.</p>
         </div>
-
-        <div class="accordion" id="faqAccordion">
-
-            <div class="accordion-item">
-
-                <h2 class="accordion-header">
-
-                    <button class="accordion-button"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#faq1">
-
-                        What is VridhaMitra?
-
-                    </button>
-
-                </h2>
-
-                <div id="faq1"
-                    class="accordion-collapse collapse show"
-                    data-bs-parent="#faqAccordion">
-
-                    <div class="accordion-body">
-
-                        VridhaMitra is an NFC-enabled emergency
-                        assistance system developed for the
-                        Journey to improve safety,
-                        medical support and family communication.
-
-                    </div>
-
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="vm-feature-card">
+                    <span class="badge bg-success-subtle text-success mb-3">Available Now</span>
+                    <h5 class="fw-bold"><i class="fa-solid fa-user-plus text-primary me-2"></i>Veteran &amp; Medical Registry</h5>
+                    <p class="small text-muted mb-0">Multi-section onboarding with auto-generated unique IDs, DOB age calculation, blood group, allergies, and medical instructions.</p>
                 </div>
-
             </div>
-
-            <div class="accordion-item">
-
-                <h2 class="accordion-header">
-
-                    <button class="accordion-button collapsed"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#faq2">
-
-                        Does it work without internet?
-
-                    </button>
-
-                </h2>
-
-                <div id="faq2"
-                    class="accordion-collapse collapse"
-                    data-bs-parent="#faqAccordion">
-
-                    <div class="accordion-body">
-
-                        Yes. Important medical details are stored
-                        on the NFC card and can be accessed even
-                        when internet connectivity is unavailable.
-
-                    </div>
-
+            <div class="col-md-4">
+                <div class="vm-feature-card">
+                    <span class="badge bg-success-subtle text-success mb-3">Available Now</span>
+                    <h5 class="fw-bold"><i class="fa-solid fa-map-location-dot text-success me-2"></i>Google Maps Integration</h5>
+                    <p class="small text-muted mb-0">Visualize saved veteran addresses and coordinates on Google Maps with geolocation support and marker info windows.</p>
                 </div>
-
             </div>
-
-            <div class="accordion-item">
-
-                <h2 class="accordion-header">
-
-                    <button class="accordion-button collapsed"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#faq3">
-
-                        Who can use this system?
-
-                    </button>
-
-                </h2>
-
-                <div id="faq3"
-                    class="accordion-collapse collapse"
-                    data-bs-parent="#faqAccordion">
-
-                    <div class="accordion-body">
-
-                        Veterans, Volunteers,
-                        Hospitals,
-                        Family Members
-                        and Administrators.
-
-                    </div>
-
+            <div class="col-md-4">
+                <div class="vm-feature-card">
+                    <span class="badge bg-warning text-dark mb-3">Emergency Ready</span>
+                    <h5 class="fw-bold"><i class="fa-solid fa-qrcode text-warning me-2"></i>QR Cards &amp; Emergency Access</h5>
+                    <p class="small text-muted mb-0">Generate downloadable QR cards for instant emergency scanning, with upcoming support for NFC tags and live SOS family alerts.</p>
                 </div>
-
             </div>
-
         </div>
-
     </div>
-
 </section>
 
-<!-- ================= CONTACT ================= -->
-
-<section id="contact" class="contact py-5">
-
+<footer class="py-4 text-center text-light small" style="background:#091b2d;">
     <div class="container">
-
-        <div class="row">
-
-            <div class="col-lg-6">
-
-                <h2>
-
-                    Contact Us
-
-                </h2>
-
-                <p>
-
-                    Have questions or suggestions?
-                    Reach out to the VridhaMitra team.
-
-                </p>
-
-                <p>
-
-                    <i class="fa-solid fa-envelope"></i>
-
-                    support@VridhaMitra.in
-
-                </p>
-
-                <p>
-
-                    <i class="fa-solid fa-phone"></i>
-
-                    +91 98765 43210
-
-                </p>
-
-                <p>
-
-                    <i class="fa-solid fa-location-dot"></i>
-
-                    Pune, Maharashtra
-
-                </p>
-
-            </div>
-
-            <div class="col-lg-6">
-
-                <form>
-
-                    <input
-                        type="text"
-                        class="form-control mb-3"
-                        placeholder="Full Name">
-
-                    <input
-                        type="email"
-                        class="form-control mb-3"
-                        placeholder="Email Address">
-
-                    <textarea
-                        class="form-control mb-3"
-                        rows="5"
-                        placeholder="Your Message"></textarea>
-
-                    <button
-                        class="btn btn-warning w-100">
-
-                        Send Message
-
-                    </button>
-
-                </form>
-
-            </div>
-
-        </div>
-
+        © 2026 VridhaMitra | Smart Elderly Care &amp; Veteran Assistance System
     </div>
-
-</section>
-
-<!-- ================= FOOTER ================= -->
-
-<footer class="footer">
-
-    <div class="container">
-
-        <div class="row">
-
-            <div class="col-lg-6">
-
-                <h4>
-
-                    VridhaMitra
-
-                </h4>
-
-                <p>
-
-                    Smart Emergency Assistance System
-                    for Veterans.
-
-                </p>
-
-            </div>
-
-            <div class="col-lg-6 text-lg-end">
-
-                <a href="#"><i class="fab fa-facebook"></i></a>
-
-                <a href="#"><i class="fab fa-instagram"></i></a>
-
-                <a href="#"><i class="fab fa-linkedin"></i></a>
-
-                <a href="#"><i class="fab fa-github"></i></a>
-
-            </div>
-
-        </div>
-
-        <hr>
-
-        <p class="text-center mb-0">
-
-            © 2026 VridhaMitra | All Rights Reserved
-
-        </p>
-
-    </div>
-
 </footer>
 
-<!-- Bootstrap JS -->
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<!-- JavaScript -->
-
-<script src="script.js"></script>
-
+<script src="config.js"></script>
+<script>
+(async function initHome() {
+    if (typeof VridhaAuth !== "undefined" && VridhaAuth.isLoggedIn()) {
+        const navBtn = document.getElementById("navAuthBtn");
+        const heroBtn = document.getElementById("heroCtaBtn");
+        if (navBtn) { navBtn.href = "dashboard.html"; navBtn.innerHTML = '<i class="fa-solid fa-gauge-high me-1"></i> Dashboard'; }
+        if (heroBtn) { heroBtn.href = "dashboard.html"; heroBtn.textContent = "Go to Dashboard"; }
+    }
+    try {
+        const resp = await fetch(`${API_BASE_URL}/public/stats`);
+        if (resp.ok) {
+            const st = await resp.json();
+            document.getElementById("statVeterans").textContent = st.total_veterans ?? 0;
+            document.getElementById("statFamily").textContent = st.total_family_members ?? 0;
+            document.getElementById("statActive").textContent = st.active_veterans ?? 0;
+        }
+    } catch (e) {}
+})();
+</script>
 </body>
-
 </html>

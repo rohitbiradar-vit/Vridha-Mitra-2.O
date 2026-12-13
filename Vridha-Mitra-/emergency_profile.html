@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Medical Profile | VridhaMitra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            min-height: 100vh;
+            padding: 18px 12px 36px;
+        }
+        .em-shell {
+            max-width: 620px;
+            margin: 0 auto;
+        }
+        .em-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 18px 45px rgba(15, 41, 66, 0.12);
+            overflow: hidden;
+        }
+        .em-banner {
+            background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+            color: #ffffff;
+            padding: 24px 22px;
+        }
+        .em-blood-pill {
+            background: #ffffff;
+            color: #b91c1c;
+            font-weight: 800;
+            font-size: 20px;
+            padding: 8px 16px;
+            border-radius: 14px;
+            display: inline-block;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+        }
+        .em-info-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+        .em-allergy-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+        .em-call-btn {
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="em-shell">
+    <!-- Loading State -->
+    <div id="emLoadingCard" class="em-card p-5 text-center">
+        <div class="spinner-border text-danger mb-3" role="status"></div>
+        <h5 class="fw-bold mb-1">Verifying Emergency Access Link...</h5>
+        <p class="text-muted small mb-0">Retrieving approved emergency profile from VridhaMitra.</p>
+    </div>
+
+    <!-- Error / Invalid / Revoked State -->
+    <div id="emErrorCard" class="em-card d-none">
+        <div class="p-4 text-center bg-dark text-white">
+            <i id="emErrorIcon" class="fa-solid fa-link-slash fa-3x text-warning mb-2"></i>
+            <h4 class="fw-bold mb-1" id="emErrorTitle">Emergency Link Unavailable</h4>
+            <p class="small text-light opacity-75 mb-0" id="emErrorSubtitle">Verification failed</p>
+        </div>
+        <div class="p-4 text-center">
+            <p class="text-muted mb-4" id="emErrorMessage">This emergency link is invalid or has been revoked.</p>
+            <div class="d-grid gap-2">
+                <a href="tel:112" class="btn btn-danger btn-lg fw-bold">
+                    <i class="fa-solid fa-phone me-2"></i>Call Emergency Services (112)
+                </a>
+                <a href="/index.html" class="btn btn-outline-secondary">Go to VridhaMitra Home</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Valid Approved Emergency Profile -->
+    <div id="emProfileCard" class="em-card d-none">
+        <div class="em-banner">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+                <div>
+                    <div class="small text-uppercase fw-semibold opacity-75 mb-1">
+                        <i class="fa-solid fa-shield-heart me-1"></i> VridhaMitra Approved Emergency Profile
+                    </div>
+                    <h2 class="fw-bold mb-1" id="emFullName">-</h2>
+                    <div class="small opacity-90">
+                        <span class="badge bg-dark bg-opacity-50 me-1" id="emCode">-</span>
+                        <span id="emDemographics">-</span>
+                    </div>
+                </div>
+                <div class="text-end">
+                    <div class="small text-uppercase opacity-75 mb-1">Blood Group</div>
+                    <span class="em-blood-pill" id="emBloodGroup">-</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4">
+            <!-- Allergies -->
+            <div class="em-allergy-box mb-3">
+                <div class="small fw-bold text-danger text-uppercase mb-1">
+                    <i class="fa-solid fa-triangle-exclamation me-1"></i> Known Allergies
+                </div>
+                <div class="fw-semibold text-dark" id="emAllergies">None Reported</div>
+            </div>
+
+            <!-- Conditions & Instructions -->
+            <div class="row g-3 mb-4">
+                <div class="col-12">
+                    <div class="em-info-box">
+                        <div class="small fw-bold text-muted text-uppercase mb-1">
+                            <i class="fa-solid fa-heart-pulse text-danger me-1"></i> Medical Conditions
+                        </div>
+                        <div class="fw-medium" id="emConditions">None Reported</div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="em-info-box">
+                        <div class="small fw-bold text-muted text-uppercase mb-1">
+                            <i class="fa-solid fa-notes-medical text-primary me-1"></i> Important Medical Instructions
+                        </div>
+                        <div id="emInstructions">None provided</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Family Contacts -->
+            <div class="mb-4">
+                <h6 class="fw-bold mb-2">
+                    <i class="fa-solid fa-people-roof text-success me-2"></i>Emergency Family Contacts
+                </h6>
+                <div id="emFamilyList" class="d-grid gap-2"></div>
+            </div>
+
+            <!-- Quick Emergency Call -->
+            <div class="d-grid gap-2 mb-3">
+                <a href="tel:112" class="btn btn-outline-danger fw-bold">
+                    <i class="fa-solid fa-truck-medical me-2"></i>Call National Emergency Helpline (112)
+                </a>
+            </div>
+
+            <div class="alert alert-light border small text-muted mb-0">
+                <i class="fa-solid fa-circle-info me-1"></i>
+                Displayed under emergency privacy policy (minimum approved medical &amp; contact details only). Automated SOS &amp; Telegram dispatch will be added in a future phase.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/config.js"></script>
+<script>
+(async function initPublicEmergencyProfile() {
+    const loadingCard = document.getElementById("emLoadingCard");
+    const errorCard = document.getElementById("emErrorCard");
+    const profileCard = document.getElementById("emProfileCard");
+
+    function showError(title, subtitle, msg, isRevoked = false) {
+        loadingCard.classList.add("d-none");
+        profileCard.classList.add("d-none");
+        errorCard.classList.remove("d-none");
+        document.getElementById("emErrorTitle").textContent = title;
+        document.getElementById("emErrorSubtitle").textContent = subtitle;
+        document.getElementById("emErrorMessage").textContent = msg;
+        document.getElementById("emErrorIcon").className = isRevoked
+            ? "fa-solid fa-ban fa-3x text-danger mb-2"
+            : "fa-solid fa-link-slash fa-3x text-warning mb-2";
+    }
+
+    let token = "";
+    const pathMatch = window.location.pathname.match(/\/emergency\/([^/?#]+)/);
+    if (pathMatch && pathMatch[1]) {
+        token = decodeURIComponent(pathMatch[1]);
+    } else {
+        token = new URLSearchParams(window.location.search).get("token") || "";
+    }
+
+    if (!token) {
+        showError("Invalid Emergency Link", "Missing Access Token", "No emergency access token was found in this URL.");
+        return;
+    }
+
+    try {
+        const resp = await fetch(`${API_BASE_URL}/emergency/${encodeURIComponent(token)}`);
+        const data = await resp.json().catch(() => ({}));
+
+        if (!resp.ok || !data.emergency_profile) {
+            if (data.code === "TOKEN_REVOKED") {
+                showError(
+                    "Emergency Link Revoked",
+                    "Access Token No Longer Active",
+                    data.detail || "This QR code or emergency link was revoked or replaced by an administrator.",
+                    true
+                );
+            } else if (data.code === "CONSENT_DISABLED") {
+                showError(
+                    "Profile Sharing Paused",
+                    "Consent Disabled",
+                    data.detail || "Emergency profile sharing is currently paused for this veteran."
+                );
+            } else if (resp.status === 429) {
+                showError(
+                    "Rate Limit Reached",
+                    "Too Many Requests",
+                    data.detail || "Please wait a minute before scanning again."
+                );
+            } else {
+                showError(
+                    "Invalid Emergency Link",
+                    "Token Verification Failed",
+                    data.detail || "This emergency link is invalid or does not exist."
+                );
+            }
+            return;
+        }
+
+        const p = data.emergency_profile;
+        document.getElementById("emFullName").textContent = p.full_name || "Veteran";
+        document.getElementById("emCode").textContent = p.veteran_code || "-";
+        const loc = [p.city, p.state].filter(Boolean).join(", ");
+        document.getElementById("emDemographics").textContent =
+            `${p.age || "-"} yrs • ${p.gender || "-"}${loc ? " • " + loc : ""}`;
+        document.getElementById("emBloodGroup").textContent = p.blood_group || "Unknown";
+        document.getElementById("emAllergies").textContent = p.allergies || "None Reported";
+        document.getElementById("emConditions").textContent = p.medical_conditions || "None Reported";
+        document.getElementById("emInstructions").textContent = p.medical_instructions || "No special medical instructions listed.";
+
+        const famBox = document.getElementById("emFamilyList");
+        const contacts = p.family_contacts || [];
+        if (contacts.length === 0) {
+            famBox.innerHTML = '<div class="em-info-box text-muted small">No family contacts registered on this profile.</div>';
+        } else {
+            famBox.innerHTML = contacts.map((c) => `
+                <div class="em-info-box d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <div class="fw-bold">${escapeHtml(c.full_name)}
+                            <span class="badge ${c.is_primary ? "bg-success" : "bg-secondary"} ms-1">${c.is_primary ? "Primary" : "Secondary"}</span>
+                        </div>
+                        <small class="text-muted">${escapeHtml(c.relationship)} • ${escapeHtml(c.mobile)}</small>
+                    </div>
+                    <a href="tel:${escapeHtml(c.mobile)}" class="btn btn-success em-call-btn">
+                        <i class="fa-solid fa-phone me-1"></i> Call
+                    </a>
+                </div>
+            `).join("");
+        }
+
+        loadingCard.classList.add("d-none");
+        errorCard.classList.add("d-none");
+        profileCard.classList.remove("d-none");
+    } catch (err) {
+        showError("Connection Error", "Backend Unreachable", "Could not connect to the VridhaMitra server to verify this emergency link.");
+    }
+})();
+</script>
+</body>
+</html>

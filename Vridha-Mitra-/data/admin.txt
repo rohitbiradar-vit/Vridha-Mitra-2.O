@@ -1,0 +1,2 @@
+# VridhaMitra Admin Accounts v1 | fields: id|username|full_name|email|mobile|password_hash|designation|created|last_login
+1|rohit@gmail.com|Rohit Biradar|rohit@gmail.com|9876543210|$pbkdf2-sha256$15000$5df484e1716e44d5f7b6d516f8e42303$0328d053703a1c649c93e810140ec9bafcd9eb3d588782e6babc4a1c77bf0ab5|System Administrator|2026-12-13 10:07:43|2026-12-13 11:54:39

@@ -6,16 +6,23 @@
 #include <unordered_map>
 
 #include "api_routes.hpp"
-#include "database.hpp"
+#include "auth_manager.hpp"
+#include "crypto.hpp"
+#include "dashboard_manager.hpp"
+#include "emergency_link_manager.hpp"
+#include "family_manager.hpp"
+#include "file_manager.hpp"
 #include "http_server.hpp"
+#include "token_manager.hpp"
+#include "veteran_manager.hpp"
 
 namespace {
 
 vridhamitra::HttpServer* g_server = nullptr;
 
 void handleSignal(int) {
+    std::cout << "\nShutting down VridhaMitra C++ OOP Backend Server..." << std::endl;
     if (g_server) {
-        std::cout << "\nShutting down VridhaMitra C++ Backend Server..." << std::endl;
         g_server->stop();
     }
 }
@@ -90,44 +97,69 @@ int main() {
     loadDotEnvFile("../.env", dotEnv);
     loadDotEnvFile(".env", dotEnv);
 
-    vridhamitra::DbConfig dbConfig;
-    dbConfig.host = getConfigValue(dotEnv, "DB_HOST", "localhost");
-    dbConfig.port = static_cast<unsigned int>(std::strtoul(getConfigValue(dotEnv, "DB_PORT", "3306").c_str(), nullptr, 10));
-    dbConfig.user = getConfigValue(dotEnv, "DB_USER", "root");
-    dbConfig.password = getConfigValue(dotEnv, "DB_PASSWORD", "root123");
-    dbConfig.database = getConfigValue(dotEnv, "DB_NAME", "vridhamitra");
-    dbConfig.mysql_cli_path = getConfigValue(dotEnv, "MYSQL_CLI", "");
-
     std::string bindHost = getConfigValue(dotEnv, "HOST", "0.0.0.0");
     int bindPort = std::atoi(getConfigValue(dotEnv, "PORT", "8080").c_str());
     if (bindPort <= 0 || bindPort > 65535) bindPort = 8080;
 
     std::string staticDir = detectStaticDir(dotEnv);
+    std::string dataDir = getConfigValue(dotEnv, "DATA_DIR", staticDir + "/data");
+    std::string publicBaseUrl = getConfigValue(dotEnv, "PUBLIC_BASE_URL", "");
+    std::string googleMapsApiKey = getConfigValue(dotEnv, "GOOGLE_MAPS_API_KEY", "");
 
-    std::cout << "=====================================================" << std::endl;
-    std::cout << "   VridhaMitra High-Performance C++14 Backend Server " << std::endl;
-    std::cout << "=====================================================" << std::endl;
-#if defined(VRIDHAMITRA_MYSQL_CLI)
-    std::cout << "DB Driver: MySQL 8.0 CLI Bridge (32-bit MinGW mode)" << std::endl;
-#else
-    std::cout << "DB Driver: MySQL Native C API (libmysql prepared stmts)" << std::endl;
-#endif
-    std::cout << "Database : mysql://" << dbConfig.user << "@" << dbConfig.host
-              << ":" << dbConfig.port << "/" << dbConfig.database << std::endl;
-    std::cout << "Frontend : Serving static files from '" << staticDir << "'" << std::endl;
-
-    vridhamitra::ActiveMySQLDatabase db(dbConfig);
-    std::string dbErr;
-    if (db.testConnection(dbErr)) {
-        std::cout << "[OK] Connected to MySQL database '" << dbConfig.database << "'." << std::endl;
-    } else {
-        std::cerr << "[WARN] Initial MySQL connection check failed: " << dbErr << std::endl;
-        std::cerr << "       Ensure MySQL is running and DB_HOST/DB_USER/DB_PASSWORD/DB_NAME are set in .env." << std::endl;
+    vridhamitra::FileManager fileManager(dataDir);
+    std::string initErr;
+    if (!fileManager.initializeStorage(initErr)) {
+        std::cerr << "[ERROR] Failed to initialize file storage: " << initErr << std::endl;
+        return 1;
     }
+
+    std::string sessionSecret = getConfigValue(dotEnv, "SESSION_SECRET", "");
+    if (sessionSecret.empty()) {
+        std::string secretPath = fileManager.getFilePath(".session_secret");
+        std::ifstream sIn(secretPath.c_str(), std::ios::in);
+        if (sIn.is_open()) {
+            std::getline(sIn, sessionSecret);
+            sessionSecret = trimWhitespace(sessionSecret);
+        }
+        if (sessionSecret.empty()) {
+            sessionSecret = vridhamitra::crypto::generateSecureToken(32);
+            std::ofstream sOut(secretPath.c_str(), std::ios::out | std::ios::trunc);
+            if (sOut.is_open()) {
+                sOut << sessionSecret << "\n";
+                sOut.flush();
+            }
+        }
+    }
+
+    std::cout << "=========================================================" << std::endl;
+    std::cout << "   VridhaMitra Backend Server                            " << std::endl;
+    std::cout << "=========================================================" << std::endl;
+    std::cout << "Listening: http://" << bindHost << ":" << bindPort << std::endl;
+    std::cout << "Base URL : " << (publicBaseUrl.empty() ? "PC LAN IP via Dashboard (or set PUBLIC_BASE_URL)" : publicBaseUrl) << std::endl;
+    std::cout << "Maps Key : " << (googleMapsApiKey.empty() ? "Not configured (see GOOGLE_MAPS_SETUP.md)" : "Configured") << std::endl;
+
+    vridhamitra::VeteranManager veteranManager(fileManager);
+    vridhamitra::FamilyManager familyManager(fileManager);
+    vridhamitra::AuthenticationManager authManager(fileManager, sessionSecret, 86400);
+    vridhamitra::DashboardManager dashboardManager(fileManager, veteranManager, familyManager);
+    vridhamitra::TokenManager tokenManager(sessionSecret);
+    vridhamitra::EmergencyLinkManager emergencyLinkManager(
+        fileManager, tokenManager, veteranManager, familyManager, publicBaseUrl, bindPort
+    );
+
+    vridhamitra::ServerContext ctx(
+        fileManager,
+        veteranManager,
+        familyManager,
+        authManager,
+        dashboardManager,
+        emergencyLinkManager,
+        googleMapsApiKey
+    );
 
     vridhamitra::HttpServer server;
     server.setStaticDir(staticDir);
-    vridhamitra::registerApiRoutes(server, db);
+    vridhamitra::registerApiRoutes(server, ctx);
 
     g_server = &server;
     std::signal(SIGINT, handleSignal);

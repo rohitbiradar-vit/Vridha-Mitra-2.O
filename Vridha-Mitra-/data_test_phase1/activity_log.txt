@@ -1,0 +1,14 @@
+# VridhaMitra Activity Log v1 | fields: timestamp|action_type|entity_type|entity_id|summary
+2026-12-13 11:53:35|admin_created|admin|1|Registered admin account: Dr. Ananya
+2026-12-13 11:53:35|veteran_registered|veteran|VM-0001|Registered veteran Ramesh Kulkarni (VM-0001)
+2026-12-13 11:53:35|family_added|family|VM-0001|Added family contact Suresh Kulkarni (Son) for Ramesh Kulkarni
+2026-12-13 11:53:35|family_added|family|VM-0001|Added family contact Meera Kulkarni (Daughter) for Ramesh Kulkarni
+2026-12-13 11:53:35|emergency_link_generated|veteran|VM-0001|Generated emergency link for Ramesh Kulkarni (VM-0001)
+2026-12-13 11:53:35|veteran_registered|veteran|VM-0002|Registered veteran Savitri Deshmukh (VM-0002)
+2026-12-13 11:53:35|emergency_link_generated|veteran|VM-0002|Generated emergency link for Savitri Deshmukh (VM-0002)
+2026-12-13 11:53:35|family_added|family|VM-0002|Added family contact Amit Deshmukh (Son) for Savitri Deshmukh
+2026-12-13 11:53:35|veteran_updated|veteran|VM-0002|Updated profile for Savitri Deshmukh (VM-0002)
+2026-12-13 11:53:36|veteran_deleted|veteran|VM-0001|Deleted veteran Ramesh Kulkarni (VM-0001)
+2026-12-13 11:53:36|emergency_link_regenerated|veteran|VM-0002|Regenerated emergency link for Savitri Deshmukh (VM-0002)
+2026-12-13 11:53:36|veteran_updated|veteran|VM-0002|Updated profile for Savitri Deshmukh (VM-0002)
+2026-12-13 11:53:36|emergency_link_revoked|veteran|VM-0002|Revoked emergency link for Savitri Deshmukh (VM-0002)

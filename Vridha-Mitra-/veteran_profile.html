@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veteran Profile | VridhaMitra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f3f6fb; color: #0f172a; }
+        .vm-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 18px rgba(15,41,66,0.05); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark shadow-sm" style="background:#0f2942;">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="dashboard.html">
+            <i class="fa-solid fa-shield-heart text-warning me-2"></i>VridhaMitra Profile
+        </a>
+        <div class="d-flex gap-2">
+            <a href="dashboard.html?tab=veterans" class="btn btn-outline-light btn-sm"><i class="fa-solid fa-arrow-left me-1"></i> Directory</a>
+            <button class="btn btn-danger btn-sm" onclick="VridhaAuth.logout()">Logout</button>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <div id="profileAlert" class="alert d-none"></div>
+
+    <div class="row g-4">
+        <!-- Left Summary -->
+        <div class="col-lg-4">
+            <div class="vm-card p-4 text-center mb-4">
+                <div class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3" style="width:82px;height:82px;">
+                    <i class="fa-solid fa-person-cane fa-2x"></i>
+                </div>
+                <h4 class="fw-bold mb-1" id="profFullName">Loading...</h4>
+                <div class="mb-2">
+                    <span class="badge bg-primary" id="profCode">-</span>
+                    <span class="badge bg-danger" id="profBlood">-</span>
+                    <span class="badge bg-success" id="profStatus">-</span>
+                </div>
+                <div class="small text-muted mb-3" id="profEmail">-</div>
+
+                <div class="text-start border-top pt-3 small">
+                    <p class="mb-2"><strong>DOB / Age:</strong> <span id="profDobAge">-</span></p>
+                    <p class="mb-2"><strong>Gender:</strong> <span id="profGender">-</span></p>
+                    <p class="mb-2"><strong>Mobile:</strong> <span id="profMobile">-</span></p>
+                    <p class="mb-2"><strong>Address:</strong> <span id="profAddress">-</span></p>
+                    <p class="mb-0"><strong>Coordinates:</strong> <span id="profCoords">-</span></p>
+                </div>
+            </div>
+
+            <div class="vm-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold mb-0"><i class="fa-solid fa-qrcode text-primary me-2"></i>Emergency Profile Link &amp; QR</h6>
+                    <span class="badge bg-secondary" id="profLinkStatusBadge">LOADING</span>
+                </div>
+
+                <div class="p-3 bg-light border rounded-3 mb-3">
+                    <label for="profPcIpInput" class="form-label small fw-bold mb-1">PC IP Address</label>
+                    <div class="input-group input-group-sm mb-1">
+                        <input type="text" id="profPcIpInput" class="form-control" placeholder="e.g. 192.168.1.105">
+                        <button class="btn btn-primary fw-semibold" type="button" onclick="generateProfileQrWithIp()">
+                            Generate QR Code
+                        </button>
+                    </div>
+                    <div class="text-muted" style="font-size: 11.5px;">
+                        Enter your computer's local IPv4 address to allow other devices on the same Wi-Fi network to access this emergency profile.
+                    </div>
+                    <div id="profIpErrorMsg" class="small text-danger mt-1 d-none"></div>
+                </div>
+
+                <div id="profQrBox" class="d-flex justify-content-center align-items-center my-3" style="min-height: 195px;">
+                    <span class="text-muted small">Loading QR...</span>
+                </div>
+                <div class="input-group input-group-sm mb-2">
+                    <input type="text" id="profEmergencyUrl" class="form-control" placeholder="Enter PC IP Address and click Generate QR Code" readonly>
+                    <button class="btn btn-outline-primary" type="button" onclick="VridhaQr.copyUrl(profileQrCtx.emergency_url)">Copy Link</button>
+                    <a id="profOpenEmergencyUrl" href="#" target="_blank" class="btn btn-outline-dark"><i class="fa-solid fa-up-right-from-square"></i></a>
+                </div>
+                <div class="alert alert-info py-2 mb-3" style="font-size: 11.5px;">
+                    <i class="fa-solid fa-wifi me-1"></i>
+                    PC and mobile must be connected to the same Wi-Fi network. Allow the application through Windows Firewall if required.
+                </div>
+                <div class="d-grid gap-2">
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary btn-sm flex-fill fw-semibold" onclick="VridhaQr.downloadPng(document.getElementById('profQrBox'), profileQrCtx.veteran_code)">
+                            <i class="fa-solid fa-download me-1"></i>Download QR
+                        </button>
+                        <button class="btn btn-outline-dark btn-sm flex-fill fw-semibold" onclick="VridhaQr.printIdCard(document.getElementById('profQrBox'), profileQrCtx)">
+                            <i class="fa-solid fa-print me-1"></i>Print ID Card
+                        </button>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-warning text-dark btn-sm flex-fill fw-semibold" onclick="regenerateProfileLink()">
+                            <i class="fa-solid fa-rotate me-1"></i>Regenerate
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm flex-fill fw-semibold" onclick="revokeProfileLink()">
+                            <i class="fa-solid fa-ban me-1"></i>Revoke
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Details & Family Contacts -->
+        <div class="col-lg-8">
+            <div class="vm-card p-4 mb-4">
+                <h5 class="fw-bold mb-3"><i class="fa-solid fa-heart-pulse text-danger me-2"></i>Medical Details &amp; Instructions</h5>
+                <div class="row g-3 small">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border h-100">
+                            <div class="text-muted fw-semibold mb-1">Known Allergies</div>
+                            <div class="fw-semibold text-danger" id="profAllergies">-</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3 border h-100">
+                            <div class="text-muted fw-semibold mb-1">Medical Conditions</div>
+                            <div class="fw-semibold" id="profConditions">-</div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="p-3 bg-light rounded-3 border">
+                            <div class="text-muted fw-semibold mb-1">Important Medical Instructions</div>
+                            <div id="profInstructions">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vm-card">
+                <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0"><i class="fa-solid fa-people-roof text-success me-2"></i>Associated Family Contacts</h5>
+                    <a href="dashboard.html?tab=family" class="btn btn-sm btn-outline-primary">Manage Contacts</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>Relationship</th>
+                                <th>Mobile</th>
+                                <th>Email</th>
+                                <th>Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody id="profFamilyBody">
+                            <tr><td colspan="5" class="text-center py-4 text-muted">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="qr_helper.js"></script>
+<script>
+let profileQrCtx = {
+    veteran_id: 0,
+    veteran_code: "",
+    full_name: "",
+    blood_group: "",
+    emergency_url: "",
+    status: ""
+};
+
+function applyProfileLinkUi(link) {
+    const isRevoked = link && link.status === "revoked";
+    const hasUrl = Boolean(link && link.status === "active" && link.emergency_url);
+    profileQrCtx.emergency_url = hasUrl ? link.emergency_url : "";
+    profileQrCtx.status = link?.status || "unassigned";
+
+    const badge = document.getElementById("profLinkStatusBadge");
+    badge.textContent = profileQrCtx.status.toUpperCase();
+    badge.className = `badge ${hasUrl ? "bg-success" : isRevoked ? "bg-danger" : "bg-warning text-dark"}`;
+
+    const ipInp = document.getElementById("profPcIpInput");
+    const prefill = link?.pc_ip || link?.suggested_pc_ip || "";
+    if (ipInp && prefill && !ipInp.value) ipInp.value = prefill;
+    const errEl = document.getElementById("profIpErrorMsg");
+    if (errEl) { errEl.classList.add("d-none"); errEl.textContent = ""; }
+
+    document.getElementById("profEmergencyUrl").value = hasUrl
+        ? link.emergency_url
+        : isRevoked
+            ? "Link revoked — click Regenerate to activate"
+            : "";
+    const openBtn = document.getElementById("profOpenEmergencyUrl");
+    openBtn.href = hasUrl ? link.emergency_url : "#";
+    openBtn.classList.toggle("disabled", !hasUrl);
+
+    const qrBox = document.getElementById("profQrBox");
+    if (hasUrl) {
+        VridhaQr.renderInto(qrBox, profileQrCtx.emergency_url, 185);
+    } else if (isRevoked) {
+        qrBox.innerHTML = '<span class="text-danger small fw-semibold">Emergency link is revoked.</span>';
+    } else {
+        qrBox.innerHTML = '<div class="p-3 bg-light border rounded-3 text-muted small">Enter your <strong>PC IP Address</strong> and click <strong>Generate QR Code</strong>.</div>';
+    }
+}
+
+async function generateProfileQrWithIp() {
+    if (!profileQrCtx.veteran_id) return;
+    const pcIp = (document.getElementById("profPcIpInput")?.value || "").trim();
+    const errEl = document.getElementById("profIpErrorMsg");
+    if (errEl) { errEl.classList.add("d-none"); errEl.textContent = ""; }
+
+    const resp = await VridhaAuth.apiFetch(`/veterans/${profileQrCtx.veteran_id}/generate-qr`, {
+        method: "POST",
+        body: JSON.stringify({ pc_ip: pcIp })
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+        if (errEl) { errEl.textContent = data.detail || "Invalid PC IP Address."; errEl.classList.remove("d-none"); }
+        showToast(data.detail || "Please enter a valid PC IP Address.", "warning");
+        return;
+    }
+    applyProfileLinkUi(data);
+    showToast("Emergency URL & QR code generated!", "success");
+}
+
+async function loadProfileLink(vetId) {
+    const resp = await VridhaAuth.apiFetch(`/veterans/${vetId}/emergency-link`);
+    if (resp.ok) {
+        const link = await resp.json();
+        applyProfileLinkUi(link);
+    }
+}
+
+async function regenerateProfileLink() {
+    if (!profileQrCtx.veteran_id) return;
+    if (!confirm("Regenerating will revoke the previous QR code immediately. Continue?")) return;
+    const pcIp = (document.getElementById("profPcIpInput")?.value || "").trim();
+    const resp = await VridhaAuth.apiFetch(`/veterans/${profileQrCtx.veteran_id}/regenerate-emergency-link`, {
+        method: "POST",
+        body: JSON.stringify({ pc_ip: pcIp })
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (resp.ok) {
+        applyProfileLinkUi(data);
+        showToast("Emergency link regenerated!", "success");
+    } else {
+        showToast(data.detail || "Regeneration failed.", "danger");
+    }
+}
+
+async function revokeProfileLink() {
+    if (!profileQrCtx.veteran_id) return;
+    if (!confirm("Revoke this emergency link? Previously printed QR codes will stop working.")) return;
+    const resp = await VridhaAuth.apiFetch(`/veterans/${profileQrCtx.veteran_id}/revoke-emergency-link`, {
+        method: "POST",
+        body: JSON.stringify({})
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (resp.ok) {
+        applyProfileLinkUi(data);
+        showToast("Emergency link revoked.", "warning");
+    } else {
+        showToast(data.detail || "Revocation failed.", "danger");
+    }
+}
+
+(async function initProfileView() {
+    const admin = await VridhaAuth.ensureAuthenticated();
+    if (!admin) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const vetId = params.get("id");
+    if (!vetId) {
+        const alertEl = document.getElementById("profileAlert");
+        alertEl.className = "alert alert-warning";
+        alertEl.textContent = "No veteran ID specified. Return to the directory to select a veteran.";
+        return;
+    }
+
+    const resp = await VridhaAuth.apiFetch(`/veterans/profile?id=${encodeURIComponent(vetId)}`);
+    const v = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+        const alertEl = document.getElementById("profileAlert");
+        alertEl.className = "alert alert-danger";
+        alertEl.textContent = v.detail || "Veteran profile not found.";
+        return;
+    }
+
+    document.getElementById("profFullName").textContent = v.full_name;
+    document.getElementById("profCode").textContent = v.veteran_code;
+    document.getElementById("profBlood").textContent = `Blood: ${v.blood_group || "Unknown"}`;
+    document.getElementById("profStatus").textContent = v.is_active ? "Active" : "Inactive";
+    document.getElementById("profEmail").textContent = v.email || "No email provided";
+    document.getElementById("profDobAge").textContent = `${v.date_of_birth || "N/A"} (${v.age} yrs)`;
+    document.getElementById("profGender").textContent = v.gender || "-";
+    document.getElementById("profMobile").textContent = v.mobile || "-";
+    document.getElementById("profAddress").textContent = [v.address, v.city, v.state, v.postal_code].filter(Boolean).join(", ");
+    document.getElementById("profCoords").textContent = v.has_coordinates
+        ? `${Number(v.latitude).toFixed(5)}, ${Number(v.longitude).toFixed(5)}`
+        : "Not saved";
+
+    document.getElementById("profAllergies").textContent = v.allergies || "None reported";
+    document.getElementById("profConditions").textContent = v.medical_conditions || "None reported";
+    document.getElementById("profInstructions").textContent = v.medical_instructions || "No special instructions recorded.";
+
+    profileQrCtx.veteran_id = v.id;
+    profileQrCtx.veteran_code = v.veteran_code;
+    profileQrCtx.full_name = v.full_name;
+    profileQrCtx.blood_group = v.blood_group;
+    await loadProfileLink(v.id);
+
+    const fams = v.family_members || [];
+    const tbody = document.getElementById("profFamilyBody");
+    if (fams.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">No family contacts linked to this veteran yet.</td></tr>';
+    } else {
+        tbody.innerHTML = fams.map((f) => `
+            <tr>
+                <td class="fw-semibold">${escapeHtml(f.full_name)}</td>
+                <td>${escapeHtml(f.relationship)}</td>
+                <td>${escapeHtml(f.mobile)}</td>
+                <td>${escapeHtml(f.email || "-")}</td>
+                <td><span class="badge ${f.is_primary ? "bg-success" : "bg-secondary"}">${f.is_primary ? "Primary" : "Secondary"}</span></td>
+            </tr>
+        `).join("");
+    }
+})();
+</script>
+</body>
+</html>

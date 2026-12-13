@@ -1,0 +1,10 @@
+# VridhaMitra Application Settings
+app_name=VridhaMitra
+organization_name=VridhaMitra Elderly Care & Assistance
+default_city=Pune
+default_state=Maharashtra
+map_default_lat=20.0059
+map_default_lng=73.7602
+map_default_zoom=12
+emergency_helpline=112 / 108
+phase=Phase 2

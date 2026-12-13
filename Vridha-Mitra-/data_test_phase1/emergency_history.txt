@@ -1,0 +1,1 @@
+# VridhaMitra Emergency History v1 | fields: event_id|veteran_id|veteran_code|veteran_name|category|severity|status|source|lat|lng|timestamp
